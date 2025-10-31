@@ -1,0 +1,145 @@
+package ca.sfu.cmpt276.g15.game;
+
+import ca.sfu.cmpt276.g15.world.Cell;
+import ca.sfu.cmpt276.g15.world.CellType;
+// (No need to import classes from same package)
+import ca.sfu.cmpt276.g15.world.Board;
+import ca.sfu.cmpt276.g15.world.Point2;
+import ca.sfu.cmpt276.g15.entity.Wizard;
+import ca.sfu.cmpt276.g15.world.Direction;
+import javafx.animation.AnimationTimer;
+import javafx.scene.Group;
+import javafx.scene.Scene;
+import javafx.scene.canvas.Canvas;
+import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.image.Image;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
+import javafx.scene.text.TextAlignment;
+import javafx.geometry.VPos;
+
+import java.io.InputStream;
+import java.util.EnumMap;
+import java.util.Map;
+
+public class Renderer {
+    private final Game gameRef;
+    private final Group root = new Group();
+    private final Canvas canvas = new Canvas(Constants.WINDOW_PX, Constants.WINDOW_PX);
+    private final GraphicsContext g = canvas.getGraphicsContext2D();
+
+    private final Map<CellType, Image> tiles = new EnumMap<>(CellType.class);
+    // sprite images optional; not used yet
+    private Image exitImg;      // optional
+
+    private AnimationTimer timer;
+
+    public Renderer(Game game) {
+        this.gameRef = game;
+        root.getChildren().add(canvas);
+        loadTiles();
+        // You can also load entity sprites here if you add them later
+    }
+
+    public Group root() { return root; }
+    public int width()  { return (int) canvas.getWidth();  }
+    public int height() { return (int) canvas.getHeight(); }
+
+    private void loadTiles() {
+        tiles.put(CellType.EMPTY,   load("/ca/sfu/cmpt276/g15/resources/empty.png"));
+        tiles.put(CellType.WALL,    load("/ca/sfu/cmpt276/g15/resources/wall.png"));
+        tiles.put(CellType.BARRIER_H, load("/ca/sfu/cmpt276/g15/resources/barrier_h.png"));
+        tiles.put(CellType.BARRIER_V, load("/ca/sfu/cmpt276/g15/resources/barrier_v.png"));
+        tiles.put(CellType.START,   load("/ca/sfu/cmpt276/g15/resources/start.png"));
+        tiles.put(CellType.END,     load("/ca/sfu/cmpt276/g15/resources/end.png"));
+    }
+
+    private Image load(String path) {
+        InputStream in = Renderer.class.getResourceAsStream(path);
+        if (in == null) {
+            throw new IllegalStateException("Missing resource: " + path + " (place PNGs in src/main/resources...)");
+        }
+        return new Image(in, Constants.TILE_PX, Constants.TILE_PX, false, false);
+    }
+
+    public void attachInput(Scene scene) {
+        scene.setOnKeyPressed(e -> {
+            switch (e.getCode()) {
+                case W, UP    -> gameRef.getInput().onKeyPressed(Direction.NORTH);
+                case S, DOWN  -> gameRef.getInput().onKeyPressed(Direction.SOUTH);
+                case A, LEFT  -> gameRef.getInput().onKeyPressed(Direction.WEST);
+                case D, RIGHT -> gameRef.getInput().onKeyPressed(Direction.EAST);
+                default -> {}
+            }
+        });
+    }
+
+    public void start(Game game) {
+        if (!game.isRunning()) game.start();
+
+        timer = new AnimationTimer() {
+            private long last = 0;
+
+            @Override public void handle(long now) {
+                if (last == 0 || (now - last) > 100_000_000L) {
+                    game.step();
+                    draw(game);
+                    last = now;
+                }
+            }
+        };
+        timer.start();
+    }
+
+    private void draw(Game game) {
+        Board b = game.getBoard();
+        if (b == null) return;
+        final int T = Constants.TILE_PX;
+
+        // Draw tiles
+        for (int y = 0; y < b.height(); y++) {
+            for (int x = 0; x < b.width(); x++) {
+                Cell c = b.cell(new Point2(x, y));
+                Image img = tiles.get(c.type());
+                if (img != null) g.drawImage(img, x * T, y * T);
+            }
+        }
+
+        // Draw exit portal tile image if you add one and it’s active
+        if (game.getExitPortal() != null && exitImg != null) {
+            Point2 end = b.getEndGate();
+            g.drawImage(exitImg, end.x * T, end.y * T);
+        }
+
+        // Draw witch (simple rectangle for now; swap to sprite if you add it)
+        if (game.getWitch() != null) {
+            var witchPos = game.getWitch().getPos();
+            g.fillRect(witchPos.x * T + 4, witchPos.y * T + 4, T - 8, T - 8);
+        }
+
+        // Draw wizards (no-op for now, list likely empty)
+        for (Wizard wz : game.getWizards()) {
+            var p = wz.getPos();
+            g.strokeRect(p.x * T + 3, p.y * T + 3, T - 6, T - 6);
+        }
+
+        // Win overlay
+        if (game.isWon()) {
+            double w = canvas.getWidth();
+            double h = canvas.getHeight();
+            g.save();
+            g.setGlobalAlpha(0.65);
+            g.setFill(Color.GRAY);
+            g.fillRect(0, 0, w, h);
+            g.restore();
+
+            g.save();
+            g.setFill(Color.WHITE);
+            g.setFont(new Font("Arial", 48));
+            g.setTextAlign(TextAlignment.CENTER);
+            g.setTextBaseline(VPos.CENTER);
+            g.fillText("You Won!", w / 2.0, h / 2.0);
+            g.restore();
+        }
+    }
+}
