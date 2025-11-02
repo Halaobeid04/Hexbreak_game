@@ -33,6 +33,7 @@ public class App extends Application {
         setStageTitle(stage);
         setStageStyle(stage);
         loadAppIcons(stage);
+        stage.initStyle(StageStyle.DECORATED);
 
 
         stage.setScene(scene);
