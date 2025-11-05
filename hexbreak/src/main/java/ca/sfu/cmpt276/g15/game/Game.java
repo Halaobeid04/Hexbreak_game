@@ -47,7 +47,7 @@ public class Game {
 
     public void start() {
         if (running) return;
-        this.board = generateDefaultBoard();
+        this.board = Board.loadFromFile("/src/main/java/ca/sfu/cmpt276/g15/resources/maze1.txt");
         // Place witch at start gate
         this.witch = new Witch(board.getStartGate());
         // Start with no wizards and no exit portal logic yet
