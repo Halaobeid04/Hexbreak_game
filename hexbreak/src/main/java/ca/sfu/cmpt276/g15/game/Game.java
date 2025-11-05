@@ -1,18 +1,19 @@
 package ca.sfu.cmpt276.g15.game;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 import ca.sfu.cmpt276.g15.entity.Witch;
 import ca.sfu.cmpt276.g15.entity.Wizard;
-
+import ca.sfu.cmpt276.g15.interact.ExitPortal;
+import ca.sfu.cmpt276.g15.interact.Interactable;
 import ca.sfu.cmpt276.g15.world.Board;
-import ca.sfu.cmpt276.g15.world.Point2;
 import ca.sfu.cmpt276.g15.world.Cell;
 import ca.sfu.cmpt276.g15.world.CellType;
 import ca.sfu.cmpt276.g15.world.Direction;
-
-import ca.sfu.cmpt276.g15.interact.Interactable;
-import ca.sfu.cmpt276.g15.interact.ExitPortal;
-
-import java.util.*;
+import ca.sfu.cmpt276.g15.world.Point2;
 
 public class Game {
     private Board board;
@@ -53,10 +54,12 @@ public class Game {
         this.exitPortal = null;
         this.tick = 0L;
         this.running = true;
+        clock.start();
     }
 
     public void step() {
         if (!running) return;
+        clock.update();
         Direction dir = input.pollDirection();
         if (dir != Direction.NONE && witch != null) {
             witch.move(dir, board);
@@ -74,6 +77,9 @@ public class Game {
     public ExitPortal getExitPortal() { return exitPortal; }
     public InputHandler getInput() { return input; }
     public boolean isWon() { return won; }
+    public Clock getClock() { return clock; }
+    public Score getScore() { return score; }
+
 
     private Board generateDefaultBoard() {
         final int W = Constants.GRID_TILES;
@@ -96,8 +102,11 @@ public class Game {
     }
 
     private void gameWon() {
+        clock.update();
         running = false;
         won = true;
         System.out.println("You won the game!");
+        
+        
     }
 }

@@ -1,13 +1,17 @@
 package ca.sfu.cmpt276.g15.game;
 
+import java.io.InputStream;
+import java.util.EnumMap;
+import java.util.Map;
+
+import ca.sfu.cmpt276.g15.entity.Wizard;
+import ca.sfu.cmpt276.g15.world.Board;
 import ca.sfu.cmpt276.g15.world.Cell;
 import ca.sfu.cmpt276.g15.world.CellType;
-// (No need to import classes from same package)
-import ca.sfu.cmpt276.g15.world.Board;
-import ca.sfu.cmpt276.g15.world.Point2;
-import ca.sfu.cmpt276.g15.entity.Wizard;
 import ca.sfu.cmpt276.g15.world.Direction;
+import ca.sfu.cmpt276.g15.world.Point2;
 import javafx.animation.AnimationTimer;
+import javafx.geometry.VPos;
 import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
@@ -16,17 +20,17 @@ import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.TextAlignment;
-import javafx.geometry.VPos;
-
-import java.io.InputStream;
-import java.util.EnumMap;
-import java.util.Map;
 
 public class Renderer {
     private final Game gameRef;
     private final Group root = new Group();
     private final Canvas canvas = new Canvas(Constants.WINDOW_PX, Constants.WINDOW_PX);
     private final GraphicsContext g = canvas.getGraphicsContext2D();
+    private double winTextAlpha = 1.0;
+private boolean fadingOut = true;
+private double winTextOffset = 0;
+private boolean winTextUp = true;
+
 
     private final Map<CellType, Image> tiles = new EnumMap<>(CellType.class);
     // sprite images optional; not used yet
@@ -88,6 +92,40 @@ public class Renderer {
                 }
             }
         };
+
+        timer = new AnimationTimer() {
+    private long last = 0;
+
+    @Override public void handle(long now) {
+        if (last == 0 || (now - last) > 100_000_000L) {
+
+            // ✨ Add this block here ✨
+            if (game.isWon()) {
+                if (fadingOut) {
+                    winTextAlpha -= 0.02;
+                    if (winTextAlpha <= 0.4) fadingOut = false;
+                } else {
+                    winTextAlpha += 0.02;
+                    if (winTextAlpha >= 1.0) fadingOut = true;
+                }
+            
+    if (winTextUp) {
+        winTextOffset -= 0.5;
+        if (winTextOffset <= -10) winTextUp = false;
+    } else {
+        winTextOffset += 0.5;
+        if (winTextOffset >= 10) winTextUp = true;
+    }
+}
+
+
+            game.step();
+            draw(game);
+            last = now;
+        }
+    }
+};
+
         timer.start();
     }
 
@@ -123,22 +161,45 @@ public class Renderer {
             g.strokeRect(p.x * T + 3, p.y * T + 3, T - 6, T - 6);
         }
 
+         // ===== HUD: Timer and Scoreboard =====
+        g.save();
+
+// Optional background bar at top
+        g.setFill(Color.rgb(20, 20, 20, 0.7)); // semi-transparent dark bar
+        g.fillRect(0, 0, canvas.getWidth(), 35);
+
+// Text style
+        g.setFill(Color.WHITE);
+        g.setFont(new Font("MedievalSharp", 20));
+
+// Timer
+    String time = game.getClock().getElapsedTime();
+        g.fillText("Time: " + time, 20, 25);
+
+// Score
+    int score = game.getScore().getTotal();
+        g.fillText("Score: " + score, 180, 25);
+
+         g.restore();
+
+
         // Win overlay
         if (game.isWon()) {
             double w = canvas.getWidth();
             double h = canvas.getHeight();
             g.save();
             g.setGlobalAlpha(0.65);
-            g.setFill(Color.GRAY);
+            g.setFill(Color.GREY);
             g.fillRect(0, 0, w, h);
             g.restore();
 
             g.save();
+            g.setGlobalAlpha(winTextAlpha);
             g.setFill(Color.WHITE);
-            g.setFont(new Font("Arial", 48));
+            g.setFont(new Font("MedievalSharp", 48));
             g.setTextAlign(TextAlignment.CENTER);
             g.setTextBaseline(VPos.CENTER);
-            g.fillText("You Won!", w / 2.0, h / 2.0);
+            g.fillText("You Won!", w / 2.0 - 20, h / 2.0 + winTextOffset);
             g.restore();
         }
     }

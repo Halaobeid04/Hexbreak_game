@@ -1,38 +1,29 @@
+// File: src/test/java/ca/sfu/cmpt276/g15/AppTest.java  
 package ca.sfu.cmpt276.g15;
 
-import junit.framework.Test;
-import junit.framework.TestCase;
-import junit.framework.TestSuite;
+import java.net.URL;
+
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 
 /**
- * Unit test for simple App.
+ * 
+ * Why: fail fast if required asset isn't on classpath.
  */
-public class AppTest 
-    extends TestCase
-{
-    /**
-     * Create the test case
-     *
-     * @param testName name of the test case
-     */
-    public AppTest( String testName )
-    {
-        super( testName );
+class AppTest {
+
+    @Test
+    @DisplayName("Smoke: arithmetic sanity")
+    void smoke() {
+        assertTrue(1 + 1 == 2);
     }
 
-    /**
-     * @return the suite of tests being tested
-     */
-    public static Test suite()
-    {
-        return new TestSuite( AppTest.class );
-    }
-
-    /**
-     * Rigourous Test :-)
-     */
-    public void testApp()
-    {
-        assertTrue( true );
+    @Test
+    @DisplayName("empty.png is on classpath")
+    void emptyPngOnClasspath() {
+        URL url = App.class.getResource("/ca/sfu/cmpt276/g15/resources/empty.png");
+        assertNotNull(url, "Expected /ca/sfu/cmpt276/g15/resources/empty.png on classpath");
     }
 }
