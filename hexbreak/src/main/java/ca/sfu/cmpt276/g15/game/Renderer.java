@@ -35,6 +35,10 @@ private boolean winTextUp = true;
     private final Map<CellType, Image> tiles = new EnumMap<>(CellType.class);
     // sprite images optional; not used yet
     private Image exitImg;      // optional
+    private Image witchImg;
+    private Image wizardImg;
+    private Image chaserImg;
+    private Image fireballImg;
 
     private AnimationTimer timer;
 
@@ -56,6 +60,10 @@ private boolean winTextUp = true;
         tiles.put(CellType.BARRIER_V, load("/ca/sfu/cmpt276/g15/resources/barrier_v.png"));
         tiles.put(CellType.START,   load("/ca/sfu/cmpt276/g15/resources/start.png"));
         tiles.put(CellType.END,     load("/ca/sfu/cmpt276/g15/resources/end.png"));
+        witchImg    = load("/ca/sfu/cmpt276/g15/resources/witch.png");
+        wizardImg   = load("/ca/sfu/cmpt276/g15/resources/wizard.png");
+        chaserImg   = load("/ca/sfu/cmpt276/g15/resources/chaser_wizard.png");
+        fireballImg = load("/ca/sfu/cmpt276/g15/resources/fireball.png");
     }
 
     private Image load(String path) {
@@ -152,14 +160,36 @@ private boolean winTextUp = true;
         // Draw witch (simple rectangle for now; swap to sprite if you add it)
         if (game.getWitch() != null) {
             var witchPos = game.getWitch().getPos();
-            g.fillRect(witchPos.x * T + 4, witchPos.y * T + 4, T - 8, T - 8);
+            g.drawImage(witchImg, witchPos.x * T, witchPos.y * T, T, T);
         }
 
         // Draw wizards (no-op for now, list likely empty)
         for (Wizard wz : game.getWizards()) {
             var p = wz.getPos();
-            g.strokeRect(p.x * T + 3, p.y * T + 3, T - 6, T - 6);
+            if (wz instanceof ca.sfu.cmpt276.g15.entity.ChaserWizard) {
+                g.drawImage(chaserImg, p.x * T, p.y * T, T, T);
+            } else {
+                g.drawImage(wizardImg, p.x * T, p.y * T, T, T);
+            }
         }
+
+        // Draw fireballs
+        var balls = game.getFireballs();
+        if (balls != null && !balls.isEmpty()) {
+            for (Wizard.Fireball f : balls) {
+                var p = f.getPos();
+                if (fireballImg != null) {
+                    g.drawImage(fireballImg, p.x * T, p.y * T, T, T);
+                } else {
+                    g.setFill(Color.RED);
+                    double r = T * 0.3;
+                    double cx = p.x * T + (T - r) / 2.0;
+                    double cy = p.y * T + (T - r) / 2.0;
+                    g.fillOval(cx, cy, r, r);
+                }
+            }
+        }
+
 
          // ===== HUD: Timer and Scoreboard =====
         g.save();

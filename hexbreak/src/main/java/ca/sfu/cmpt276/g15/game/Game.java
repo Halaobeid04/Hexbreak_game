@@ -4,7 +4,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Random;
 
+import ca.sfu.cmpt276.g15.entity.ChaserWizard;
 import ca.sfu.cmpt276.g15.entity.Witch;
 import ca.sfu.cmpt276.g15.entity.Wizard;
 import ca.sfu.cmpt276.g15.interact.ExitPortal;
@@ -19,6 +21,7 @@ public class Game {
     private Board board;
     private Witch witch;
     private List<Wizard> wizards;
+    private List<Wizard.Fireball> fireballs;
     private Map<Point2, Interactable> items;
     private Score score;
     private Clock clock;
@@ -29,10 +32,11 @@ public class Game {
     private Renderer renderer;
     private InputHandler input;
     private boolean won;
-
+    public List<Wizard.Fireball> getFireballs() { return fireballs; }
     public Game() {
         this.items = new HashMap<>();
         this.wizards = new ArrayList<>();
+        this.fireballs = new ArrayList<>();
         this.score = new Score();
         this.clock = new Clock();
         this.spawner = new Spawner();
@@ -51,6 +55,29 @@ public class Game {
         // Place witch at start gat/
         this.witch = new Witch(board.getStartGate());
         // Start with no wizards and no exit portal logic yet
+/////////////////////////////////////////////////////////////////////////////////////
+        wizards.clear();
+        fireballs.clear();
+
+        Random rng = new Random();
+        for (int i = 0; i < 3; i++) {//wizards
+            Point2 pos;
+            do {
+                pos = new Point2(rng.nextInt(board.width()), rng.nextInt(board.height()));
+            } while (board.isBlocked(pos) || pos.equals(board.getStartGate()) || pos.equals(board.getEndGate()));
+            wizards.add(new Wizard(pos));
+        }
+
+        for (int i = 0; i < 2; i++) { //chasers
+            Point2 pos;
+            do {
+                pos = new Point2(rng.nextInt(board.width()), rng.nextInt(board.height()));
+            } while (board.isBlocked(pos) || pos.equals(board.getStartGate()) || pos.equals(board.getEndGate()));
+            wizards.add(new ChaserWizard(pos));
+        }
+
+//////////////////////////////////////////////////////////////////////////////
+
         this.exitPortal = null;
         this.tick = 0L;
         this.running = true;
@@ -64,6 +91,36 @@ public class Game {
         if (dir != Direction.NONE && witch != null) {
             witch.move(dir, board);
         }
+
+
+        List<Wizard.Fireball> spawned = new ArrayList<>();
+        for (Wizard wz : wizards) {
+            if (wz instanceof ChaserWizard cw) {
+                cw.update(board, witch.getPos());
+            } else {
+                spawned.addAll(wz.update(board));
+            }
+            if (wz.getPos().equals(witch.getPos())) {//still need to implement what happens when the witch hits a wizard
+                gameWon();  
+                return;
+            }
+        }
+        fireballs.addAll(spawned);
+
+        for (int i = fireballs.size() - 1; i >= 0; i--) {//move fireballs and check for collisions
+            Wizard.Fireball f = fireballs.get(i);
+            f.step(board);
+            if (!f.isAlive()) {
+                fireballs.remove(i);
+                continue;
+            }
+            if (f.getPos().equals(witch.getPos())) {
+                gameWon();//implement game lost func
+                return;
+            }
+        }
+
+
         // Check win condition: witch on end gate
         if (witch != null && board != null && witch.getPos().equals(board.getEndGate())) {
             gameWon();
