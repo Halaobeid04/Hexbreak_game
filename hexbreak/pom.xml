@@ -31,7 +31,6 @@
       <groupId>org.openjfx</groupId>
       <artifactId>javafx-graphics</artifactId>
       <version>${javafx.version}</version>
-      <!--<classifier>mac-aarch64</classifier> -->
     </dependency>
 
     <!-- JUnit 5 -->
