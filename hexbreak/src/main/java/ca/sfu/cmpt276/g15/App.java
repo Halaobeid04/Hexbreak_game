@@ -34,9 +34,10 @@ public class App extends Application {
         menuRoot.setAlignment(Pos.CENTER);
         menuRoot.setBackground(new Background(new BackgroundFill(Color.web("#87ADFF"), CornerRadii.EMPTY, Insets.EMPTY)));
 
-        Button startButton = new Button("Start");
-        Button optionsButton = new Button("Options");
-        Button quitButton = new Button("Quit");
+        // Buttons
+        Button startButton = createButton("Start Game", "#FFC000", 24);
+        Button optionsButton = createButton("Options", "#FFC000", 24);
+        Button quitButton = createButton("Quit", "#FFC000", 24);
         
         // Title
         Label title = new Label("Hexbreak");
@@ -44,10 +45,7 @@ public class App extends Application {
         title.setEffect(new DropShadow(5, Color.web("#ff00bfff")));
         title.setFont(javafx.scene.text.Font.font("Arial", 48));
         menuRoot.getChildren().add(title);
-        // Button styles
-        startButton.setStyle("-fx-font-size: 24px; -fx-padding: 10px 20px; -fx-background-color: #FFC000; -fx-text-fill: white;");
-        optionsButton.setStyle("-fx-font-size: 24px; -fx-padding: 10px 20px; -fx-background-color: #FFC000; -fx-text-fill: white;");
-        quitButton.setStyle("-fx-font-size: 24px; -fx-padding: 10px 20px; -fx-background-color: #FFC000; -fx-text-fill: white;");
+      
 
         // Add buttons to menu
         menuRoot.getChildren().addAll(startButton, optionsButton, quitButton);
@@ -60,6 +58,13 @@ public class App extends Application {
         quitButton.setOnAction(e -> stage.close());
     }
 
+    // Button Factory
+    public Button createButton(String text, String colour, int fontSize) {
+        // Create and style button
+        Button button  = new Button(text);
+        button.setStyle(String.format("-fx-font-size: %dpx; -fx-padding: 10px 20px; -fx-background-color: %s; -fx-text-fill: white;", fontSize, colour));
+        return button;
+    }
 
     // Start the actual game
     private void startGame(Stage stage) {
@@ -98,4 +103,25 @@ public class App extends Application {
         // Keep window controls visible for testing
         stage.initStyle(StageStyle.DECORATED);
     }
+
+    // Create win screen
+    private void showWinScreen(Stage stage) {
+        StackPane winRoot = new StackPane();
+        winRoot.setBackground(new Background(new BackgroundFill(Color.web("#000000"), CornerRadii.EMPTY, Insets.EMPTY)));
+
+        Label winLabel = new Label("You Win!");
+        winLabel.setTextFill(Color.web("#00FF00"));
+        winLabel.setEffect(new DropShadow(5, Color.web("#00FF00")));
+        winLabel.setFont(javafx.scene.text.Font.font("Arial", 48));
+        winRoot.getChildren().add(winLabel);
+        Button exitButton = createButton("Exit", "#FF0000", 24);
+        exitButton.setOnAction(e -> stage.close());
+        Button restartButton = createButton("Restart", "#00FF00", 24);
+        restartButton.setOnAction(e -> startGame(stage));
+    
+
+        Scene winScene = new Scene(winRoot, 800, 800, Color.BLACK);
+        stage.setScene(winScene);
+    }
+
 }
