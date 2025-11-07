@@ -4,9 +4,11 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Random;
 
 import ca.sfu.cmpt276.g15.entity.Witch;
 import ca.sfu.cmpt276.g15.entity.Wizard;
+import ca.sfu.cmpt276.g15.interact.Crystal;
 import ca.sfu.cmpt276.g15.interact.ExitPortal;
 import ca.sfu.cmpt276.g15.interact.Interactable;
 import ca.sfu.cmpt276.g15.world.Board;
@@ -14,6 +16,7 @@ import ca.sfu.cmpt276.g15.world.Cell;
 import ca.sfu.cmpt276.g15.world.CellType;
 import ca.sfu.cmpt276.g15.world.Direction;
 import ca.sfu.cmpt276.g15.world.Point2;
+
 
 public class Game {
     private Board board;
@@ -29,6 +32,8 @@ public class Game {
     private Renderer renderer;
     private InputHandler input;
     private boolean won;
+    private Map<Point2, Interactable> crystals = new HashMap<>();
+    private int crystalsCollected = 0;
 
     public Game() {
         this.items = new HashMap<>();
@@ -44,6 +49,12 @@ public class Game {
     public boolean isRunning() {
         return running;
     }
+    // getter for crystals
+    public Map<Point2, Interactable> getCrystals() {
+        return crystals;
+    }
+
+    final int totalCrystals = 3;
 
     public void start() {
         if (running) return;
@@ -54,6 +65,19 @@ public class Game {
         this.exitPortal = null;
         this.tick = 0L;
         this.running = true;
+
+
+        // Spawn x crystals randomly (as of right now)
+        Random rand = new Random();
+        for (int i = 0; i < totalCrystals; i++) {
+            Point2 pos;
+        do {
+            pos = new Point2(rand.nextInt(Constants.GRID_TILES), rand.nextInt(Constants.GRID_TILES));
+        } while (!board.cell(pos).type().equals(CellType.EMPTY) || crystals.containsKey(pos));
+            Crystal c = new Crystal(pos);
+            crystals.put(pos, c);
+
+    }
         clock.start();
     }
 
@@ -64,9 +88,25 @@ public class Game {
         if (dir != Direction.NONE && witch != null) {
             witch.move(dir, board);
         }
+          // if witch on crystals collect
+        Point2 witchPos = witch.getPos();
+        if (crystals.containsKey(witchPos)) {
+            crystalsCollected++;
+            crystals.remove(witchPos);
+            // optional, removes from cell if using interactables
+            //board.cell(witchPos).setInteractable(null);
+
+            // add points
+            score.add(10);
+        }
+
         // Check win condition: witch on end gate
         if (witch != null && board != null && witch.getPos().equals(board.getEndGate())) {
-            gameWon();
+            if (crystalsCollected == totalCrystals) {
+                gameWon();
+            } else {
+                System.out.println("Collect all crystals to open exit");
+            }
         }
         tick++;
     }
@@ -79,6 +119,9 @@ public class Game {
     public boolean isWon() { return won; }
     public Clock getClock() { return clock; }
     public Score getScore() { return score; }
+    public int getRemainingCrystals() {
+        return totalCrystals - crystalsCollected;
+    }
 
 
     private Board generateDefaultBoard() {
