@@ -142,7 +142,8 @@ private boolean winTextUp = true;
                 if (img != null) g.drawImage(img, x * T, y * T);
             }
         }
-             //draw crystals needed to collect
+        
+        //draw crystals needed to collect
         g.setFill(Color.BLUE);
         for (Point2 c : game.getCrystals().keySet()) {
             double cx = c.x * T + T / 2.0;
@@ -151,6 +152,15 @@ private boolean winTextUp = true;
             double[] xPoints = {cx, cx + s, cx, cx - s};
             double[] yPoints = {cy - s, cy, cy + s, cy};
             g.fillPolygon(xPoints, yPoints, 4);
+        }
+
+        //draw dark posion trap
+        g.setFill(Color.BLACK);
+        for (Point2 t : game.getTraps().keySet()) {
+            double cx = t.x * T + T / 2.0;
+            double cy = t.y * T + T / 2.0;
+            double r = T / 3.0;
+            g.fillOval(cx - r, cy -r, 2*r, 2*r);
         }
 
         // Draw exit portal tile image if you add one and it’s active
@@ -171,31 +181,56 @@ private boolean winTextUp = true;
             g.strokeRect(p.x * T + 3, p.y * T + 3, T - 6, T - 6);
         }
 
-         // ===== HUD: Timer and Scoreboard =====
+        // ===== HUD: Timer and Scoreboard =====
         g.save();
 
-// Optional background bar at top
+        // Optional background bar at top
         g.setFill(Color.rgb(20, 20, 20, 0.7)); // semi-transparent dark bar
         g.fillRect(0, 0, canvas.getWidth(), 35);
 
-// Text style
+        // Text style
         g.setFill(Color.WHITE);
         g.setFont(new Font("MedievalSharp", 20));
 
         double w = canvas.getWidth();
-// Timer
-    String time = game.getClock().getElapsedTime();
-        g.fillText("Time: " + time, 20, 25);
+        // Timer
+        String time = game.getClock().getElapsedTime();
+            g.fillText("Time: " + time, 20, 25);
+        
+        // hearts
+        g.setFill(Color.WHITE);
+        g.fillText("Hearts: ", 180, 25);
 
-// Score
-    int score = game.getScore().getTotal();
-        g.fillText("Score: " + score, w / 2 - 40, 25);
+        int hearts = game.getHearts();
+        double heartSize = 14;
+        double startX = 245;
+        double startY = 15;
+        for (int i = 0; i < hearts; i++) {
+            double x = startX + i * (heartSize + 8);
+            double y = startY;
+            //g.fillOval(x, y, heartSize, heartSize);
 
- // Crystals remaining
+            // pixel heart
+            g.setFill(Color.RED);
+            g.fillArc(x, y - heartSize / 2 + 4, heartSize / 2, heartSize / 2, 0, 180, javafx.scene.shape.ArcType.ROUND);
+            g.fillArc(x + heartSize / 2 , y - heartSize / 2 + 4, heartSize / 2, heartSize / 2, 0, 180, javafx.scene.shape.ArcType.ROUND);
+            g.fillPolygon(
+                new double[]{x - 1, x + heartSize + 1, x + heartSize / 2},
+                new double[]{y, y, y + heartSize / 1.2},
+                3);
+        }
+
+
+        // Score
+        g.setFill(Color.WHITE);
+        int score = game.getScore().getTotal();
+            g.fillText("Score: " + score, w / 2 - 40, 25);
+
+        // Crystals remaining
         int remaining = game.getRemainingCrystals();
         g.fillText("Crystals: " + remaining, w - 150, 25);
 
-         g.restore();
+        g.restore();
 
 
         // Win overlay
@@ -214,6 +249,26 @@ private boolean winTextUp = true;
             g.setTextAlign(TextAlignment.CENTER);
             g.setTextBaseline(VPos.CENTER);
             g.fillText("You Won!", w / 2.0 - 20, h / 2.0 + winTextOffset);
+            g.restore();
+        }
+
+        // Lose overlay
+        if (game.isDead()) {
+            double x = canvas.getWidth();
+            double y = canvas.getHeight();
+            g.save();
+            g.setGlobalAlpha(0.65);
+            g.setFill(Color.GREY);
+            g.fillRect(0,0,x,y);
+            g.restore();
+
+            g.save();
+            g.setGlobalAlpha(1.0);
+            g.setFill(Color.RED);
+            g.setFont(new Font("MedievalSharp", 48));
+            g.setTextAlign(TextAlignment.CENTER);
+            g.setTextBaseline(VPos.CENTER);
+            g.fillText("You Lose!", x / 2.0 - 20, y / 2.0);
             g.restore();
         }
     }

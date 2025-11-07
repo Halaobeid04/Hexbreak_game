@@ -9,6 +9,7 @@ import java.util.Random;
 import ca.sfu.cmpt276.g15.entity.Witch;
 import ca.sfu.cmpt276.g15.entity.Wizard;
 import ca.sfu.cmpt276.g15.interact.Crystal;
+import ca.sfu.cmpt276.g15.interact.DarkPoison;
 import ca.sfu.cmpt276.g15.interact.ExitPortal;
 import ca.sfu.cmpt276.g15.interact.Interactable;
 import ca.sfu.cmpt276.g15.world.Board;
@@ -33,7 +34,10 @@ public class Game {
     private InputHandler input;
     private boolean won;
     private Map<Point2, Interactable> crystals = new HashMap<>();
+    private Map<Point2, Interactable> traps = new HashMap<>();
     private int crystalsCollected = 0;
+    private int hearts = 3; // health
+    
 
     public Game() {
         this.items = new HashMap<>();
@@ -54,7 +58,13 @@ public class Game {
         return crystals;
     }
 
-    final int totalCrystals = 3;
+    // getter for poison traps
+    public Map<Point2, Interactable> getTraps() { 
+        return traps;
+    }
+
+    final int totalCrystals = 5;
+    final int totalTraps = 5;
 
     public void start() {
         if (running) return;
@@ -77,7 +87,16 @@ public class Game {
             Crystal c = new Crystal(pos);
             crystals.put(pos, c);
 
-    }
+        // spawn x dark poison traps
+        for (int j = 0; j < totalTraps; j++) {
+            //Point2 posT;
+            do {
+                pos = new Point2(rand.nextInt(Constants.GRID_TILES), rand.nextInt(Constants.GRID_TILES));
+            } while (!board.cell(pos).type().equals(CellType.EMPTY) || crystals.containsKey(pos));
+                DarkPoison t = new DarkPoison(pos);
+                traps.put(pos, t);
+            }
+        }       
         clock.start();
     }
 
@@ -93,11 +112,21 @@ public class Game {
         if (crystals.containsKey(witchPos)) {
             crystalsCollected++;
             crystals.remove(witchPos);
-            // optional, removes from cell if using interactables
-            //board.cell(witchPos).setInteractable(null);
-
             // add points
-            score.add(10);
+            score.add(100);
+        }
+
+        // if witch steps into trap
+        if (traps.containsKey(witchPos)) {
+            score.subtract(50);
+            loseHeart();
+            traps.remove(witchPos);
+            System.out.println("Ouch! You stepped in poison!");
+
+            if (isDead()) {
+                running = false;
+                System.out.println("Game Over!");
+            }
         }
 
         // Check win condition: witch on end gate
@@ -119,9 +148,13 @@ public class Game {
     public boolean isWon() { return won; }
     public Clock getClock() { return clock; }
     public Score getScore() { return score; }
+    public int getHearts() { return hearts;}
+    public void loseHeart() { if (hearts > 0) hearts--;}
+    public boolean isDead() { return hearts <= 0;}
     public int getRemainingCrystals() {
         return totalCrystals - crystalsCollected;
     }
+
 
 
     private Board generateDefaultBoard() {
@@ -149,7 +182,5 @@ public class Game {
         running = false;
         won = true;
         System.out.println("You won the game!");
-        
-        
     }
 }
