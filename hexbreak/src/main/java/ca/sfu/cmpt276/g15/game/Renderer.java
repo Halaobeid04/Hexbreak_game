@@ -150,6 +150,16 @@ private boolean winTextUp = true;
                 if (img != null) g.drawImage(img, x * T, y * T);
             }
         }
+             //draw crystals needed to collect
+        g.setFill(Color.BLUE);
+        for (Point2 c : game.getCrystals().keySet()) {
+            double cx = c.x * T + T / 2.0;
+            double cy = c.y * T + T / 2.0;
+            double s = T / 2.5; // diamond size
+            double[] xPoints = {cx, cx + s, cx, cx - s};
+            double[] yPoints = {cy - s, cy, cy + s, cy};
+            g.fillPolygon(xPoints, yPoints, 4);
+        }
 
         // Draw exit portal tile image if you add one and it’s active
         if (game.getExitPortal() != null && exitImg != null) {
@@ -202,20 +212,24 @@ private boolean winTextUp = true;
         g.setFill(Color.WHITE);
         g.setFont(new Font("MedievalSharp", 20));
 
+        double w = canvas.getWidth();
 // Timer
     String time = game.getClock().getElapsedTime();
         g.fillText("Time: " + time, 20, 25);
 
 // Score
     int score = game.getScore().getTotal();
-        g.fillText("Score: " + score, 180, 25);
+        g.fillText("Score: " + score, w / 2 - 40, 25);
+
+ // Crystals remaining
+        int remaining = game.getRemainingCrystals();
+        g.fillText("Crystals: " + remaining, w - 150, 25);
 
          g.restore();
 
 
         // Win overlay
         if (game.isWon()) {
-            double w = canvas.getWidth();
             double h = canvas.getHeight();
             g.save();
             g.setGlobalAlpha(0.65);

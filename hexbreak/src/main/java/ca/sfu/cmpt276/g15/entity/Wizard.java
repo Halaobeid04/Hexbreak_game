@@ -9,10 +9,10 @@ import ca.sfu.cmpt276.g15.world.Direction;
 import ca.sfu.cmpt276.g15.world.Point2;
 
 public class Wizard extends Entity {
-    private static final int fireball_time = 20;//time between shots
+    private static final int FIREBALL_TIME = 20;//time between shots
 
     private final Random rng = new Random();
-    private int cooldown = rng.nextInt(fireball_time);
+    private int cooldown = rng.nextInt(FIREBALL_TIME);
 
     public Wizard(Point2 pos) {
         super(pos);
@@ -39,7 +39,7 @@ public class Wizard extends Entity {
         if (chosen == null) chosen = Direction.NORTH; 
 
         spawned.add(new Fireball(pos, chosen));//spawn fireball in the chosen direction
-        cooldown = fireball_time;
+        cooldown = FIREBALL_TIME;
         return spawned;
     }
 
