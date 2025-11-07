@@ -78,12 +78,11 @@ public class Game {
         // Place witch at start gat/
         this.witch = new Witch(board.getStartGate());
         // Start with no wizards and no exit portal logic yet
-/////////////////////////////////////////////////////////////////////////////////////
         wizards.clear();
         fireballs.clear();
 
         Random rng = new Random();
-        for (int i = 0; i < 3; i++) {//wizards
+        for (int i = 0; i < 8; i++) {//wizards
             Point2 pos;
             do {
                 pos = new Point2(rng.nextInt(board.width()), rng.nextInt(board.height()));
@@ -91,15 +90,13 @@ public class Game {
             wizards.add(new Wizard(pos));
         }
 
-        for (int i = 0; i < 2; i++) { //chasers
+        for (int i = 0; i < 3; i++) { //chasers
             Point2 pos;
             do {
                 pos = new Point2(rng.nextInt(board.width()), rng.nextInt(board.height()));
             } while (board.isBlocked(pos) || pos.equals(board.getStartGate()) || pos.equals(board.getEndGate()));
             wizards.add(new ChaserWizard(pos));
         }
-
-//////////////////////////////////////////////////////////////////////////////
 
         this.exitPortal = null;
         this.tick = 0L;

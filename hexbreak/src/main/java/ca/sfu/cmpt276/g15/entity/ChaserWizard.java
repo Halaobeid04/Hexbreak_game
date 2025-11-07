@@ -12,7 +12,7 @@ import ca.sfu.cmpt276.g15.world.Direction;
 import ca.sfu.cmpt276.g15.world.Point2;
 
 public class ChaserWizard extends Wizard {
-    private static final int MOVE_TICKS = 5; // the higher the number, the slower they are
+    private static final int MOVE_TICKS = 3; // the higher the number, the slower they are
     private int tickCounter = 0;
 
     public ChaserWizard(Point2 pos) {
