@@ -29,33 +29,7 @@ public class App extends Application {
         loadAppIcons(stage);
         stage.initStyle(StageStyle.DECORATED);
 
-        // Main menu setup
-        VBox menuRoot = new VBox(55);
-        menuRoot.setAlignment(Pos.CENTER);
-        menuRoot.setBackground(new Background(new BackgroundFill(Color.web("#87ADFF"), CornerRadii.EMPTY, Insets.EMPTY)));
-
-        // Buttons
-        Button startButton = createButton("Start Game", "#FFC000", 24);
-        Button optionsButton = createButton("Options", "#FFC000", 24);
-        Button quitButton = createButton("Quit", "#FFC000", 24);
-        
-        // Title
-        Label title = new Label("Hexbreak");
-        title.setTextFill(Color.web("#FFFFFF"));
-        title.setEffect(new DropShadow(5, Color.web("#ff00bfff")));
-        title.setFont(javafx.scene.text.Font.font("Arial", 48));
-        menuRoot.getChildren().add(title);
-      
-
-        // Add buttons to menu
-        menuRoot.getChildren().addAll(startButton, optionsButton, quitButton);
-        Scene menuScene = new Scene(menuRoot, 800, 800, Color.BLACK);
-        stage.setScene(menuScene);
-        stage.show();
-
-        // Button logic
-        startButton.setOnAction(e -> startGame(stage));
-        quitButton.setOnAction(e -> stage.close());
+        showMenuScreen(stage);
     }
 
     // Button Factory
@@ -102,6 +76,47 @@ public class App extends Application {
         stage.setResizable(false);
         // Keep window controls visible for testing
         stage.initStyle(StageStyle.DECORATED);
+    }
+
+    // Menu screen
+    private void showMenuScreen(Stage stage) {
+    Image bg = new Image(App.class.getResourceAsStream(
+        "/ca/sfu/cmpt276/g15/resources/hexbreak800x800.png"));        
+        javafx.scene.image.ImageView bgView = new javafx.scene.image.ImageView(bg);
+        bgView.setFitWidth(800);
+        bgView.setFitHeight(800);
+        bgView.setPreserveRatio(false);
+        bgView.setOpacity(1.0);
+          // Main menu setup
+        VBox menuRoot = new VBox(55);
+        menuRoot.setAlignment(Pos.CENTER);
+        menuRoot.setPadding(new Insets(200, 0, 0, 0)); 
+        menuRoot.setBackground(Background.EMPTY); 
+        menuRoot.setOpacity(1.0);
+
+        // Buttons
+        Button startButton = createButton("Start Game", "#FFC000", 24);
+        Button optionsButton = createButton("Options", "#FFC000", 24);
+        Button quitButton = createButton("Quit", "#FFC000", 24);
+        
+
+
+
+        // Add buttons to menu
+        menuRoot.getChildren().addAll(startButton, optionsButton, quitButton);
+        StackPane mainMenu = new StackPane();
+        mainMenu.getChildren().addAll(bgView, menuRoot);
+
+        Scene menuScene = new Scene(mainMenu, 800, 800);
+        menuScene.setFill(Color.BLACK);
+        mainMenu.setOpacity(1.0);
+        stage.setScene(menuScene);
+        stage.show();
+
+
+        // Button logic
+        startButton.setOnAction(e -> startGame(stage));
+        quitButton.setOnAction(e -> stage.close());
     }
 
     // Create win screen
