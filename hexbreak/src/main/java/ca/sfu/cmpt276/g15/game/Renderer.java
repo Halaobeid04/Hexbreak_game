@@ -107,7 +107,6 @@ private boolean winTextUp = true;
     @Override public void handle(long now) {
         if (last == 0 || (now - last) > 100_000_000L) {
 
-            // ✨ Add this block here ✨
             if (game.isWon()) {
                 if (fadingOut) {
                     winTextAlpha -= 0.02;
@@ -211,7 +210,6 @@ private boolean winTextUp = true;
         }
 
 
-         // ===== HUD: Timer and Scoreboard =====
         g.save();
 
         // Optional background bar at top
@@ -220,7 +218,7 @@ private boolean winTextUp = true;
 
         // Text style
         g.setFill(Color.WHITE);
-        g.setFont(new Font("MedievalSharp", 20));
+        g.setFont(new Font("ByteBounce", 30));
 
         double w = canvas.getWidth();
         // Timer
@@ -232,9 +230,9 @@ private boolean winTextUp = true;
         g.fillText("Hearts: ", 180, 25);
 
         int hearts = game.getHearts();
-        double heartSize = 14;
-        double startX = 245;
-        double startY = 15;
+        double heartSize = 13;
+        double startX = 265;
+        double startY = 12;
         for (int i = 0; i < hearts; i++) {
             double x = startX + i * (heartSize + 8);
             double y = startY;
@@ -275,7 +273,7 @@ private boolean winTextUp = true;
             g.save();
             g.setGlobalAlpha(winTextAlpha);
             g.setFill(Color.WHITE);
-            g.setFont(new Font("MedievalSharp", 48));
+            g.setFont(new Font("ByteBounce", 68));
             g.setTextAlign(TextAlignment.CENTER);
             g.setTextBaseline(VPos.CENTER);
             g.fillText("You Won!", w / 2.0 - 20, h / 2.0 + winTextOffset);
@@ -295,10 +293,10 @@ private boolean winTextUp = true;
             g.save();
             g.setGlobalAlpha(1.0);
             g.setFill(Color.RED);
-            g.setFont(new Font("MedievalSharp", 48));
+            g.setFont(new Font("ByteBounce", 68));
             g.setTextAlign(TextAlignment.CENTER);
             g.setTextBaseline(VPos.CENTER);
-            g.fillText("You Lose!", x / 2.0 - 20, y / 2.0);
+            g.fillText("Game Over!", x / 2.0 - 20, y / 2.0);
             g.restore();
         }
     }
