@@ -136,6 +136,15 @@ public class App extends Application {
         Button quitButton = createButton("Quit", "#FFC000", 24);
         
 
+        // Add glow effect to buttons
+        startButton.setOnMouseEntered(e -> startButton.setEffect(new DropShadow(10, Color.web("#FF8C00"))));
+        startButton.setOnMouseExited(e -> startButton.setEffect(new DropShadow(5, Color.web("#FFA500"))));
+        optionsButton.setOnMouseEntered(e -> optionsButton.setEffect(new DropShadow(10, Color.web("#FF8C00"))));
+        optionsButton.setOnMouseExited(e -> optionsButton.setEffect(new DropShadow(5, Color.web("#FFA500"))));
+        quitButton.setOnMouseEntered(e -> quitButton.setEffect(new DropShadow(10, Color.web("#FF8C00"))));
+        quitButton.setOnMouseExited(e -> quitButton.setEffect(new DropShadow(5, Color.web("#FFA500"))));
+        
+
 
 
         // Add buttons to menu
