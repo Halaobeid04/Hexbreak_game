@@ -35,7 +35,6 @@ public class Game {
     private Renderer renderer;
     private final InputHandler input;
     private boolean won;
-    
     private Map<Point2, Interactable> crystals = new HashMap<>();
     private Map<Point2, Interactable> traps = new HashMap<>();
     private int crystalsCollected = 0;
@@ -69,8 +68,10 @@ public class Game {
         return traps;
     }
 
-    final int totalCrystals = 5;
+    final int totalCrystals = 7;
     final int totalTraps = 5;
+    final int totalWizards = 8;
+    final int totalChasers = 3;
 
     public void start() {
         if (running) return;
@@ -82,7 +83,7 @@ public class Game {
         fireballs.clear();
 
         Random rng = new Random();
-        for (int i = 0; i < 8; i++) {//wizards
+        for (int i = 0; i < totalWizards; i++) {//wizards
             Point2 pos;
             do {
                 pos = new Point2(rng.nextInt(board.width()), rng.nextInt(board.height()));
@@ -90,7 +91,7 @@ public class Game {
             wizards.add(new Wizard(pos));
         }
 
-        for (int i = 0; i < 3; i++) { //chasers
+        for (int i = 0; i < totalChasers; i++) { //chasers
             Point2 pos;
             do {
                 pos = new Point2(rng.nextInt(board.width()), rng.nextInt(board.height()));
@@ -137,18 +138,18 @@ public class Game {
 
         List<Wizard.Fireball> spawned = new ArrayList<>();
         for (Wizard wz : wizards) {
-            if (wz instanceof ChaserWizard cw) {
-                cw.update(board, witch.getPos());
-                if (cw.getPos().equals(witch.getPos())) {//chaser touches the witch
-                    gameLost();
-                    return;
-                }
+            if (wz instanceof ChaserWizard) {
+            ChaserWizard cw = (ChaserWizard) wz;
+            cw.update(board, witch.getPos());
+            if (cw.getPos().equals(witch.getPos())) { // chaser touches the witch
+                gameLost();
+                return;
+            }
             } else {
-                spawned.addAll(wz.update(board));
-                // if the witch stands on a stationary wizard: just print a message
-                if (wz.getPos().equals(witch.getPos())) {
-                    System.out.println("Wizard hit");
-                }
+            spawned.addAll(wz.update(board));
+            if (wz.getPos().equals(witch.getPos())) {
+                System.out.println("Wizard hit");
+            }
             }
         }
         fireballs.addAll(spawned);
