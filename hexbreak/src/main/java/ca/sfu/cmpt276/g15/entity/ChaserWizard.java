@@ -11,15 +11,28 @@ import ca.sfu.cmpt276.g15.world.Board;
 import ca.sfu.cmpt276.g15.world.Direction;
 import ca.sfu.cmpt276.g15.world.Point2;
 
+/**
+ * A wizard that chases the player using pathfinding.
+ * Doesn't shoot fireballs, just tries to catch the witch.
+ */
 public class ChaserWizard extends Wizard {
     private static final int MOVE_TICKS = 3; // the higher the number, the slower they are
     private int tickCounter = 0;
 
+    /**
+     * Creates a chaser wizard at the given position.
+     * @param pos the starting position
+     */
     public ChaserWizard(Point2 pos) {
         super(pos);
     }
 
-    /** Moves toward the witch using BFS, never shoots. */
+    /**
+     * Updates the chaser wizard to move toward the target.
+     * Uses pathfinding to find the shortest path.
+     * @param board the game board
+     * @param target the position to chase (usually the witch)
+     */
     public void update(Board board, Point2 target) {
         tickCounter++;
         if (tickCounter % MOVE_TICKS != 0) {
@@ -32,7 +45,12 @@ public class ChaserWizard extends Wizard {
         }
     }
 
-    /** Finds the next step along the shortest path to the target. */
+    /**
+     * Finds the next step along the shortest path to the target using BFS.
+     * @param board the game board
+     * @param target the target position
+     * @return the next position to move to, or null if unreachable
+     */
     private Point2 nextStepToward(Board board, Point2 target) {
         if (target == null) return null;
         if (getPos().equals(target)) return getPos();

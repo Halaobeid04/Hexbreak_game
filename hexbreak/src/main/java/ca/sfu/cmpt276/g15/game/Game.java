@@ -19,7 +19,10 @@ import ca.sfu.cmpt276.g15.world.CellType;
 import ca.sfu.cmpt276.g15.world.Direction;
 import ca.sfu.cmpt276.g15.world.Point2;
 
-
+/**
+ * Main game logic class.
+ * Handles game state, entities, and game loop updates.
+ */
 public class Game {
     private Board board;
     private Witch witch;
@@ -43,6 +46,9 @@ public class Game {
     public List<Wizard.Fireball> getFireballs() { return fireballs; }
     List<Wizard.Fireball> spawned = new ArrayList<>();
     
+    /**
+     * Creates a new game instance.
+     */
     public Game() {
         this.items = new HashMap<>();
         this.wizards = new ArrayList<>();
@@ -55,15 +61,26 @@ public class Game {
         this.won = false;
     }
 
+    /**
+     * Checks if the game is currently running.
+     * @return true if the game is running
+     */
     public boolean isRunning() {
         return running;
     }
-    // getter for crystals
+    
+    /**
+     * Gets all the crystals on the board.
+     * @return map of crystal positions to crystal objects
+     */
     public Map<Point2, Interactable> getCrystals() {
         return crystals;
     }
 
-    // getter for poison traps
+    /**
+     * Gets all the poison traps on the board.
+     * @return map of trap positions to trap objects
+     */
     public Map<Point2, Interactable> getTraps() { 
         return traps;
     }
@@ -73,6 +90,10 @@ public class Game {
     final int totalWizards = 8;
     final int totalChasers = 3;
 
+    /**
+     * Initializes and starts a new game.
+     * Loads the board, spawns entities, and sets up game state.
+     */
     public void start() {
         if (running) return;
         this.board = Board.loadFromFile("src/main/java/ca/sfu/cmpt276/g15/Resources/maze1.txt");
@@ -127,6 +148,10 @@ public class Game {
         clock.start();
     }
 
+    /**
+     * Updates the game state for one frame.
+     * Handles player movement, entity updates, collisions, and win/lose conditions.
+     */
     public void step() {
         if (!running) return;
         clock.update();
@@ -202,17 +227,75 @@ public class Game {
         tick++;
     }
 
+    /**
+     * Gets the game board.
+     * @return the board
+     */
     public Board getBoard() { return board; }
+    
+    /**
+     * Gets the player's witch character.
+     * @return the witch entity
+     */
     public Witch getWitch() { return witch; }
+    
+    /**
+     * Gets all the wizards in the game.
+     * @return list of wizard entities
+     */
     public List<Wizard> getWizards() { return wizards; }
+    
+    /**
+     * Gets the exit portal.
+     * @return the exit portal, or null if not spawned
+     */
     public ExitPortal getExitPortal() { return exitPortal; }
+    
+    /**
+     * Gets the input handler.
+     * @return the input handler
+     */
     public InputHandler getInput() { return input; }
+    
+    /**
+     * Checks if the player has won.
+     * @return true if the game is won
+     */
     public boolean isWon() { return won; }
+    
+    /**
+     * Gets the game clock.
+     * @return the clock
+     */
     public Clock getClock() { return clock; }
+    
+    /**
+     * Gets the score tracker.
+     * @return the score object
+     */
     public Score getScore() { return score; }
+    
+    /**
+     * Gets the current number of hearts (health).
+     * @return number of hearts remaining
+     */
     public int getHearts() { return hearts;}
+    
+    /**
+     * Decreases the player's health by one heart.
+     */
     public void loseHeart() { if (hearts > 0) hearts--;}
+    
+    /**
+     * Checks if the player is dead.
+     * @return true if hearts are zero or less
+     */
     public boolean isDead() { return hearts <= 0;}
+    
+    /**
+     * Gets the number of crystals still needed to collect.
+     * @return remaining crystals to collect
+     */
     public int getRemainingCrystals() {
         return totalCrystals - crystalsCollected;
     }
@@ -239,12 +322,19 @@ public class Game {
         return new Board(grid, start, end);
     }
 
+    /**
+     * Handles the win condition when player completes the game.
+     */
     private void gameWon() {
         clock.update();
         running = false;
         won = true;
         System.out.println("You won the game!");
     }
+    
+    /**
+     * Handles the lose condition when player dies.
+     */
     private void gameLost() {
         clock.update();
         running = false;

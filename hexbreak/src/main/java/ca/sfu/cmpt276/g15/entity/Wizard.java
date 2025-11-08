@@ -8,17 +8,30 @@ import ca.sfu.cmpt276.g15.world.Board;
 import ca.sfu.cmpt276.g15.world.Direction;
 import ca.sfu.cmpt276.g15.world.Point2;
 
+/**
+ * Enemy wizard that shoots fireballs.
+ * Shoots in random directions at regular intervals.
+ */
 public class Wizard extends Entity {
     private static final int FIREBALL_TIME = 20;//time between shots
 
     private final Random rng = new Random();
     private int cooldown = rng.nextInt(FIREBALL_TIME);
 
+    /**
+     * Creates a wizard at the given position.
+     * @param pos the starting position
+     */
     public Wizard(Point2 pos) {
         super(pos);
     }
 
-    public List<Fireball> update(Board board) {// spawns projectiles
+    /**
+     * Updates the wizard and spawns fireballs when cooldown is ready.
+     * @param board the game board
+     * @return list of newly spawned fireballs
+     */
+    public List<Fireball> update(Board board) {
         List<Fireball> spawned = new ArrayList<>();
 
         if (cooldown > 0) {
@@ -38,12 +51,17 @@ public class Wizard extends Entity {
         }
         if (chosen == null) chosen = Direction.NORTH; 
 
-        spawned.add(new Fireball(pos, chosen));//spawn fireball in the chosen direction
+        spawned.add(new Fireball(pos, chosen));
         cooldown = FIREBALL_TIME;
         return spawned;
     }
 
-    /** Helper: move one cell in a direction from point p. */
+    /**
+     * Calculates the next position when moving one cell in a direction.
+     * @param p the current position
+     * @param d the direction to move
+     * @return the new position
+     */
     protected Point2 stepFrom(Point2 p, Direction d) {
         int dx = 0, dy = 0;
         switch (d) {
@@ -56,20 +74,43 @@ public class Wizard extends Entity {
         return p.translate(dx, dy);
     }
 
-    public static class Fireball {//fireball moving across the board
+    /**
+     * A fireball projectile shot by wizards.
+     * Moves in a straight line until it hits a wall.
+     */
+    public static class Fireball {
         private Point2 pos;
         private final Direction dir;
         private boolean alive = true;
 
+        /**
+         * Creates a fireball at the given position moving in the given direction.
+         * @param start the starting position
+         * @param dir the direction to move
+         */
         public Fireball(Point2 start, Direction dir) {
             this.pos = start;
             this.dir = dir;
         }
 
+        /**
+         * Gets the fireball's current position.
+         * @return the position
+         */
         public Point2 getPos() { return pos; }
+        
+        /**
+         * Checks if the fireball is still alive.
+         * @return true if the fireball hasn't hit a wall yet
+         */
         public boolean isAlive() { return alive; }
 
-        public void step(Board board) {//moves the fireballs one cell forward until it hits a wall
+        /**
+         * Moves the fireball one cell forward.
+         * Kills the fireball if it hits a wall or goes out of bounds.
+         * @param board the game board
+         */
+        public void step(Board board) {
             if (!alive) return;
 
             int dx = 0, dy = 0;

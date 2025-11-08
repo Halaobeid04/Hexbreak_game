@@ -21,6 +21,10 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.TextAlignment;
 
+/**
+ * Handles all the drawing and rendering for the game.
+ * Uses JavaFX Canvas to draw the game board, entities, and UI.
+ */
 public class Renderer {
     private final Game gameRef;
     private final Group root = new Group();
@@ -42,6 +46,10 @@ private boolean winTextUp = true;
 
     private AnimationTimer timer;
 
+    /**
+     * Creates a new renderer for the given game.
+     * @param game the game instance to render
+     */
     public Renderer(Game game) {
         this.gameRef = game;
         root.getChildren().add(canvas);
@@ -49,10 +57,27 @@ private boolean winTextUp = true;
         // You can also load entity sprites here if you add them later
     }
 
+    /**
+     * Gets the root node for the scene.
+     * @return the root group
+     */
     public Group root() { return root; }
+    
+    /**
+     * Gets the canvas width.
+     * @return width in pixels
+     */
     public int width()  { return (int) canvas.getWidth();  }
+    
+    /**
+     * Gets the canvas height.
+     * @return height in pixels
+     */
     public int height() { return (int) canvas.getHeight(); }
 
+    /**
+     * Loads all the tile and sprite images from resources.
+     */
     private void loadTiles() {
         tiles.put(CellType.EMPTY,   load("/ca/sfu/cmpt276/g15/resources/empty.png"));
         tiles.put(CellType.WALL,    load("/ca/sfu/cmpt276/g15/resources/wall.png"));
@@ -66,6 +91,12 @@ private boolean winTextUp = true;
         fireballImg = load("/ca/sfu/cmpt276/g15/resources/fireball.png");
     }
 
+    /**
+     * Loads an image from the resources folder.
+     * @param path the resource path
+     * @return the loaded image
+     * @throws IllegalStateException if the resource is missing
+     */
     private Image load(String path) {
         InputStream in = Renderer.class.getResourceAsStream(path);
         if (in == null) {
@@ -74,6 +105,10 @@ private boolean winTextUp = true;
         return new Image(in, Constants.TILE_PX, Constants.TILE_PX, false, false);
     }
 
+    /**
+     * Attaches keyboard input handlers to the scene.
+     * @param scene the scene to attach input to
+     */
     public void attachInput(Scene scene) {
         scene.setOnKeyPressed(e -> {
             switch (e.getCode()) {
@@ -86,6 +121,10 @@ private boolean winTextUp = true;
         });
     }
 
+    /**
+     * Starts the game loop and begins rendering.
+     * @param game the game instance to render
+     */
     public void start(Game game) {
         if (!game.isRunning()) game.start();
 
@@ -136,6 +175,11 @@ private boolean winTextUp = true;
         timer.start();
     }
 
+    /**
+     * Draws the entire game frame.
+     * Draws the board, entities, UI, and win/lose overlays.
+     * @param game the game instance to draw
+     */
     private void draw(Game game) {
         Board b = game.getBoard();
         if (b == null) return;

@@ -19,8 +19,16 @@ import javafx.scene.paint.Color;
 import javafx.stage.StageStyle;
 import javafx.scene.control.Label;
 
+/**
+ * Main application class for Hexbreak game.
+ * Sets up the JavaFX window and handles the menu screen.
+ */
 public class App extends Application {
 
+    /**
+     * Starts the JavaFX application and shows the menu screen.
+     * @param stage the main window stage
+     */
     @Override
     public void start(Stage stage) {
         // Stage configuration
@@ -32,7 +40,13 @@ public class App extends Application {
         showMenuScreen(stage);
     }
 
-    // Button Factory
+    /**
+     * Creates a styled button for the menu.
+     * @param text the button text
+     * @param colour the background color as a hex string
+     * @param fontSize the font size in pixels
+     * @return a styled button
+     */
     public Button createButton(String text, String colour, int fontSize) {
         // Create and style button
         Button button  = new Button(text);
@@ -40,7 +54,10 @@ public class App extends Application {
         return button;
     }
 
-    // Start the actual game
+    /**
+     * Initializes and starts the game.
+     * @param stage the stage to display the game on
+     */
     private void startGame(Stage stage) {
         Game game = new Game();
         Renderer renderer = new Renderer(game);
@@ -52,10 +69,18 @@ public class App extends Application {
         renderer.start(game);
     }
 
+    /**
+     * Entry point for the application.
+     * @param args command line arguments
+     */
     public static void main(String[] args) {
         launch(args);
     }
 
+    /**
+     * Loads all the app icons for the window.
+     * @param stage the stage to set icons on
+     */
     private void loadAppIcons(Stage stage) {
         stage.getIcons().addAll(
             new Image(App.class.getResourceAsStream("/ca/sfu/cmpt276/g15/resources/AppIcons/Assets.xcassets/AppIcon.appiconset/16.png")),
@@ -68,17 +93,28 @@ public class App extends Application {
         );
     }
 
+    /**
+     * Sets the window title.
+     * @param stage the stage to set title on
+     */
     private void setStageTitle(Stage stage) {
         stage.setTitle("Hexbreak");
     }
 
+    /**
+     * Configures the window style settings.
+     * @param stage the stage to configure
+     */
     private void setStageStyle(Stage stage) {
         stage.setResizable(false);
         // Keep window controls visible for testing
         stage.initStyle(StageStyle.DECORATED);
     }
 
-    // Menu screen
+    /**
+     * Displays the main menu screen with buttons.
+     * @param stage the stage to show the menu on
+     */
     private void showMenuScreen(Stage stage) {
     Image bg = new Image(App.class.getResourceAsStream(
         "/ca/sfu/cmpt276/g15/resources/hexbreak800x800.png"));        
@@ -119,7 +155,10 @@ public class App extends Application {
         quitButton.setOnAction(e -> stage.close());
     }
 
-    // Create win screen
+    /**
+     * Shows the win screen when the player completes the game.
+     * @param stage the stage to display the win screen on
+     */
     private void showWinScreen(Stage stage) {
         StackPane winRoot = new StackPane();
         winRoot.setBackground(new Background(new BackgroundFill(Color.web("#000000"), CornerRadii.EMPTY, Insets.EMPTY)));

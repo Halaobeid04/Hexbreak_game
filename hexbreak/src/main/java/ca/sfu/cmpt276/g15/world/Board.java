@@ -7,28 +7,82 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
+/**
+ * Represents the game board/maze.
+ * Contains cells, start gate, and end gate positions.
+ */
 public class Board {
     private final Cell[][] grid;
     private final Point2 startGate;
     private final Point2 endGate;
 
+    /**
+     * Creates a new board with the given grid and gate positions.
+     * @param grid the 2D array of cells
+     * @param startGate the starting position
+     * @param endGate the ending position
+     */
     public Board(Cell[][] grid, Point2 startGate, Point2 endGate) {
         this.grid = grid;
         this.startGate = startGate;
         this.endGate = endGate;
     }
 
+    /**
+     * Gets the board width.
+     * @return width in cells
+     */
     public int width()  { return grid[0].length; }
+    
+    /**
+     * Gets the board height.
+     * @return height in cells
+     */
     public int height() { return grid.length; }
+    
+    /**
+     * Checks if a position is within the board bounds.
+     * @param p the position to check
+     * @return true if the position is valid
+     */
     public boolean inBounds(Point2 p) {
         return p.x >= 0 && p.x < width() && p.y >= 0 && p.y < height();
     }
+    
+    /**
+     * Gets the cell at the given position.
+     * @param p the position
+     * @return the cell at that position
+     */
     public Cell cell(Point2 p) { return grid[p.y][p.x]; }
+    
+    /**
+     * Checks if a position is blocked (wall or barrier).
+     * @param p the position to check
+     * @return true if movement is blocked
+     */
     public boolean isBlocked(Point2 p) { return cell(p).blocksMovement(); }
 
+    /**
+     * Gets the start gate position.
+     * @return the start position
+     */
     public Point2 getStartGate() { return startGate; }
+    
+    /**
+     * Gets the end gate position.
+     * @return the end position
+     */
     public Point2 getEndGate()   { return endGate; }
 
+    /**
+     * Loads a board from a text file.
+     * File format: '.' = empty, '#' = wall, '|' = vertical barrier,
+     * '-' = horizontal barrier, 'S' = start, 'E' = end.
+     * @param path the file path
+     * @return the loaded board
+     * @throws IllegalArgumentException if the file format is invalid
+     */
     public static Board loadFromFile(String path) {
         final int W = Constants.GRID_TILES; // 40
         final int H = Constants.GRID_TILES; // 40
