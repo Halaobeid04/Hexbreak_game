@@ -140,15 +140,12 @@ public class App extends Application {
 
         // Buttons
         Button startButton = createButton("Start Game", "#FFC000", 24);
-        Button optionsButton = createButton("Options", "#FFC000", 24);
         Button quitButton = createButton("Quit", "#FFC000", 24);
         
 
         // Add glow effect to buttons
         startButton.setOnMouseEntered(e -> startButton.setEffect(new DropShadow(10, Color.web("#FF8C00"))));
         startButton.setOnMouseExited(e -> startButton.setEffect(new DropShadow(5, Color.web("#FFA500"))));
-        optionsButton.setOnMouseEntered(e -> optionsButton.setEffect(new DropShadow(10, Color.web("#FF8C00"))));
-        optionsButton.setOnMouseExited(e -> optionsButton.setEffect(new DropShadow(5, Color.web("#FFA500"))));
         quitButton.setOnMouseEntered(e -> quitButton.setEffect(new DropShadow(10, Color.web("#FF8C00"))));
         quitButton.setOnMouseExited(e -> quitButton.setEffect(new DropShadow(5, Color.web("#FFA500"))));
         
@@ -156,7 +153,7 @@ public class App extends Application {
 
 
         // Add buttons to menu
-        menuRoot.getChildren().addAll(startButton, optionsButton, quitButton);
+        menuRoot.getChildren().addAll(startButton, quitButton);
         StackPane mainMenu = new StackPane();
         mainMenu.getChildren().addAll(bgView, menuRoot);
 
@@ -187,8 +184,12 @@ public class App extends Application {
   
         Button exitButton = createButton("Exit", "#FF0000", 24);
         exitButton.setOnAction(e -> stage.close());
+        exitButton.setOnMouseEntered(e -> exitButton.setEffect(new DropShadow(10, Color.web("#8B0000"))));
+        exitButton.setOnMouseExited(e -> exitButton.setEffect(new DropShadow(5, Color.web("#FF0000"))));
         Button restartButton = createButton("Restart", "#00FF00", 24);
         restartButton.setOnAction(e -> startGame(stage));
+        restartButton.setOnMouseEntered(e -> restartButton.setEffect(new DropShadow(10, Color.web("#006400"))));
+        restartButton.setOnMouseExited(e -> restartButton.setEffect(new DropShadow(5, Color.web("#00FF00"))));
     
         VBox vbox = new VBox(20, restartButton, exitButton);
         vbox.setAlignment(Pos.CENTER);
