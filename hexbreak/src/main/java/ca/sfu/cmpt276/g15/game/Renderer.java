@@ -356,6 +356,19 @@ private boolean winTextUp = true;
             g.setTextBaseline(VPos.CENTER);
             g.fillText("Game Over!", x / 2.0 - 20, y / 2.0);
             g.restore();
+
+            // menu for options
+            if (!game.isWinHandler()) {
+                game.setWinHandler(true);
+                
+                javafx.animation.PauseTransition delay = new javafx.animation.PauseTransition(javafx.util.Duration.seconds(2.5));
+                delay.setOnFinished(e -> {
+                    javafx.application.Platform.runLater(() -> {
+                        App.getInstance().showOptionScreen(App.getMainStage());
+                    });
+                });
+                delay.play();
+            }
         }
     }
 }
