@@ -25,12 +25,17 @@ import javafx.scene.control.Label;
  */
 public class App extends Application {
 
+    private static App instance;
+    private static Stage mainStage;
+
     /**
      * Starts the JavaFX application and shows the menu screen.
      * @param stage the main window stage
      */
     @Override
     public void start(Stage stage) {
+        instance = this;
+        mainStage = stage;
         // Stage configuration
         setStageTitle(stage);
         setStageStyle(stage);
@@ -61,6 +66,9 @@ public class App extends Application {
     private void startGame(Stage stage) {
         Game game = new Game();
         Renderer renderer = new Renderer(game);
+
+        mainStage = stage;
+
 
         Scene gameScene = new Scene(renderer.root(), renderer.width(), renderer.height());
         renderer.attachInput(gameScene);
@@ -168,23 +176,34 @@ public class App extends Application {
      * Shows the win screen when the player completes the game.
      * @param stage the stage to display the win screen on
      */
-    private void showWinScreen(Stage stage) {
+    public void showWinScreen(Stage stage) {
         StackPane winRoot = new StackPane();
-        winRoot.setBackground(new Background(new BackgroundFill(Color.web("#000000"), CornerRadii.EMPTY, Insets.EMPTY)));
-
-        Label winLabel = new Label("You Win!");
-        winLabel.setTextFill(Color.web("#00FF00"));
-        winLabel.setEffect(new DropShadow(5, Color.web("#00FF00")));
-        winLabel.setFont(javafx.scene.text.Font.font("Arial", 48));
-        winRoot.getChildren().add(winLabel);
+        Image bg = new Image(App.class.getResourceAsStream("/ca/sfu/cmpt276/g15/resources/hexbreak800x800.png"));
+        javafx.scene.image.ImageView bgView = new javafx.scene.image.ImageView(bg);
+        bgView.setFitWidth(800);
+        bgView.setFitHeight(800);
+        bgView.setPreserveRatio(false);
+        bgView.setOpacity(1.0);
+  
         Button exitButton = createButton("Exit", "#FF0000", 24);
         exitButton.setOnAction(e -> stage.close());
         Button restartButton = createButton("Restart", "#00FF00", 24);
         restartButton.setOnAction(e -> startGame(stage));
     
+        VBox vbox = new VBox(20, restartButton, exitButton);
+        vbox.setAlignment(Pos.CENTER);
+        winRoot.getChildren().addAll(bgView, vbox);
 
         Scene winScene = new Scene(winRoot, 800, 800, Color.BLACK);
         stage.setScene(winScene);
+    }
+
+    public static App getInstance() {
+        return instance;
+    }
+
+    public static Stage getMainStage() {
+        return mainStage;
     }
 
 }

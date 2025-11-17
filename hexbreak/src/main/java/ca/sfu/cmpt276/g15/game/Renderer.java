@@ -4,6 +4,7 @@ import java.io.InputStream;
 import java.util.EnumMap;
 import java.util.Map;
 
+import ca.sfu.cmpt276.g15.App;
 import ca.sfu.cmpt276.g15.entity.Wizard;
 import ca.sfu.cmpt276.g15.world.Board;
 import ca.sfu.cmpt276.g15.world.Cell;
@@ -322,6 +323,19 @@ private boolean winTextUp = true;
             g.setTextBaseline(VPos.CENTER);
             g.fillText("You Won!", w / 2.0 - 20, h / 2.0 + winTextOffset);
             g.restore();
+
+            // trigger win screen
+            if (!game.isWinHandler()) {
+                game.setWinHandler(true);
+
+                javafx.animation.PauseTransition delay = new javafx.animation.PauseTransition(javafx.util.Duration.seconds(2.5));
+                delay.setOnFinished(e -> {
+                    javafx.application.Platform.runLater(() -> {
+                        App.getInstance().showWinScreen(App.getMainStage());
+                    });
+                });
+                delay.play();
+            }
         }
 
         // Lose overlay

@@ -24,6 +24,7 @@ import ca.sfu.cmpt276.g15.world.Point2;
  * Handles game state, entities, and game loop updates.
  */
 public class Game {
+    private boolean winHandler = false;
     private Board board;
     private Witch witch;
     private final List<Wizard> wizards;
@@ -96,6 +97,7 @@ public class Game {
      */
     public void start() {
         if (running) return;
+        winHandler = false; // for win screen
         this.board = Board.loadFromFile("src/main/java/ca/sfu/cmpt276/g15/Resources/maze1.txt");
         // Place witch at start gat/
         this.witch = new Witch(board.getStartGate());
@@ -344,4 +346,18 @@ public class Game {
     }
 
 
+    /**
+     * Win handler checker
+     */
+    public boolean isWinHandler() {
+        return winHandler;
+    }
+
+    /** 
+     * Set win handler
+     * @param b boolean to set win handler
+     */
+    public void setWinHandler(boolean b) {
+        this.winHandler = b;
+    }
 }
