@@ -176,7 +176,7 @@ public class App extends Application {
      * Shows the win screen when the player completes the game.
      * @param stage the stage to display the win screen on
      */
-    public void showWinScreen(Stage stage) {
+    public void showOptionScreen(Stage stage) {
         StackPane winRoot = new StackPane();
         Image bg = new Image(App.class.getResourceAsStream("/ca/sfu/cmpt276/g15/resources/hexbreak800x800.png"));
         javafx.scene.image.ImageView bgView = new javafx.scene.image.ImageView(bg);

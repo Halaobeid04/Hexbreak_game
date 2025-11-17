@@ -331,7 +331,7 @@ private boolean winTextUp = true;
                 javafx.animation.PauseTransition delay = new javafx.animation.PauseTransition(javafx.util.Duration.seconds(2.5));
                 delay.setOnFinished(e -> {
                     javafx.application.Platform.runLater(() -> {
-                        App.getInstance().showWinScreen(App.getMainStage());
+                        App.getInstance().showOptionScreen(App.getMainStage());
                     });
                 });
                 delay.play();
