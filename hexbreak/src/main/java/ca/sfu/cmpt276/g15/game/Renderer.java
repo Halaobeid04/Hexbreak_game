@@ -206,6 +206,17 @@ private boolean winTextUp = true;
             g.fillPolygon(xPoints, yPoints, 4);
         }
 
+        // draw bonus sigils
+        g.setFill(Color.SILVER);
+        for (Point2 c : game.getBonusSigils().keySet()) {
+            double cx = c.x * T + T / 2.0;
+            double cy = c.y * T + T / 2.0;
+            double s = T / 2.5; // diamond size
+            double[] xPoints = {cx, cx + s, cx, cx - s};
+            double[] yPoints = {cy - s, cy, cy + s, cy};
+            g.fillPolygon(xPoints, yPoints, 4);
+        }
+
         //draw dark poison trap
         g.setFill(Color.BLACK);
         for (Point2 t : game.getTraps().keySet()) {

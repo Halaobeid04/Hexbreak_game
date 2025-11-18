@@ -10,6 +10,7 @@ import ca.sfu.cmpt276.g15.entity.ChaserWizard;
 import ca.sfu.cmpt276.g15.entity.Witch;
 import ca.sfu.cmpt276.g15.entity.Wizard;
 import ca.sfu.cmpt276.g15.interact.Crystal;
+import ca.sfu.cmpt276.g15.interact.BonusSigil;
 import ca.sfu.cmpt276.g15.interact.DarkPoison;
 import ca.sfu.cmpt276.g15.interact.ExitPortal;
 import ca.sfu.cmpt276.g15.interact.Interactable;
@@ -40,6 +41,7 @@ public class Game {
     private final InputHandler input;
     private boolean won;
     private Map<Point2, Interactable> crystals = new HashMap<>();
+    private Map<Point2, BonusSigil> bonusSigils = new HashMap<>();
     private Map<Point2, Interactable> traps = new HashMap<>();
     private int crystalsCollected = 0;
     private int hearts = 3; // health
@@ -76,6 +78,14 @@ public class Game {
      */
     public Map<Point2, Interactable> getCrystals() {
         return crystals;
+    }
+
+    /**
+     * Gets all the bonus sigils on the board.
+     * @return map of sigil positions to sigil objects
+     */
+    public Map<Point2, BonusSigil> getBonusSigils() {
+        return bonusSigils;
     }
 
     /**
@@ -194,10 +204,25 @@ public class Game {
             }
         }
 
+        // if witch is on bonus sigil
+        Point2 witchPos = witch.getPos();
+        if (bonusSigils.containsKey(witchPos)) {
+            // add points
+            score.add(200);
+            bonusSigils.remove(witchPos);
+        }
 
+        List<Point2> expired = new ArrayList<>();
+        for (var entry : bonusSigils.entrySet()) {
+            BonusSigil sigil = entry.getValue();
+            if (sigil.tick()) {
+                expired.add(entry.getKey());
+            }
+        }
+        expired.forEach(bonusSigils::remove);
+        
 
           // if witch on crystals collect
-        Point2 witchPos = witch.getPos();
         if (crystals.containsKey(witchPos)) {
             crystalsCollected++;
             crystals.remove(witchPos);
@@ -216,6 +241,17 @@ public class Game {
                 running = false;
                 System.out.println("Game Over!");
             }
+        }
+
+        if (tick % 100 == 0) {
+            Random rand = new Random();
+            Point2 p;
+            do {
+                p = new Point2(rand.nextInt(board.width()), rand.nextInt(board.height()));
+            
+            } while (board.isBlocked(p) || crystals.containsKey(p) || traps.containsKey(p));
+            BonusSigil sigil = new BonusSigil(p, 150); 
+            bonusSigils.put(p, sigil);
         }
 
         // Check win condition: witch on end gate
