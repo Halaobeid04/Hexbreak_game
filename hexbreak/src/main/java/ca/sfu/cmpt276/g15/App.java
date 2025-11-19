@@ -1,5 +1,6 @@
 package ca.sfu.cmpt276.g15;
 
+import javafx.scene.text.Font;
 import ca.sfu.cmpt276.g15.game.Game;
 import ca.sfu.cmpt276.g15.game.Renderer;
 import javafx.application.Application;
@@ -36,6 +37,7 @@ public class App extends Application {
     public void start(Stage stage) {
         instance = this;
         mainStage = stage;
+        loadFonts();
         // Stage configuration
         setStageTitle(stage);
         setStageStyle(stage);
@@ -55,8 +57,17 @@ public class App extends Application {
     public Button createButton(String text, String colour, int fontSize) {
         // Create and style button
         Button button  = new Button(text);
-        button.setStyle(String.format("-fx-font-size: %dpx; -fx-padding: 10px 20px; -fx-background-color: %s; -fx-text-fill: white;", fontSize, colour));
+        button.setStyle(String.format("-fx-font-family: 'ByteBounce'; -fx-font-size: %dpx; -fx-padding: 10px 20px; -fx-background-color: %s; -fx-text-fill: white;", fontSize, colour));
         return button;
+    }
+
+    /**
+     * Load custom font
+     */
+    public void loadFonts() {
+        var fontStream = App.class.getResourceAsStream("/ca/sfu/cmpt276/g15/resources/ByteBounce.ttf");
+        Font.loadFont(fontStream, 10);
+        
     }
 
     /**
@@ -139,8 +150,8 @@ public class App extends Application {
         menuRoot.setOpacity(1.0);
 
         // Buttons
-        Button startButton = createButton("Start Game", "#FFC000", 24);
-        Button quitButton = createButton("Quit", "#FFC000", 24);
+        Button startButton = createButton("Start Game", "#FFC000", 34);
+        Button quitButton = createButton("Quit", "#FFC000", 34);
         
 
         // Add glow effect to buttons
@@ -182,11 +193,11 @@ public class App extends Application {
         bgView.setPreserveRatio(false);
         bgView.setOpacity(1.0);
   
-        Button exitButton = createButton("Exit", "#FF0000", 24);
+        Button exitButton = createButton("Exit", "#FF0000", 34);
         exitButton.setOnAction(e -> stage.close());
         exitButton.setOnMouseEntered(e -> exitButton.setEffect(new DropShadow(10, Color.web("#8B0000"))));
         exitButton.setOnMouseExited(e -> exitButton.setEffect(new DropShadow(5, Color.web("#FF0000"))));
-        Button restartButton = createButton("Restart", "#00FF00", 24);
+        Button restartButton = createButton("Restart", "#00FF00", 34);
         restartButton.setOnAction(e -> startGame(stage));
         restartButton.setOnMouseEntered(e -> restartButton.setEffect(new DropShadow(10, Color.web("#006400"))));
         restartButton.setOnMouseExited(e -> restartButton.setEffect(new DropShadow(5, Color.web("#00FF00"))));
