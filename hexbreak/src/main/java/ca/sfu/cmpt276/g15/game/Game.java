@@ -143,7 +143,7 @@ public class Game {
             Point2 pos;
         do {
             pos = new Point2(rand.nextInt(Constants.GRID_TILES), rand.nextInt(Constants.GRID_TILES));
-        } while (!board.cell(pos).type().equals(CellType.EMPTY) || crystals.containsKey(pos));
+        } while (!board.cell(pos).type().equals(CellType.EMPTY) || crystals.containsKey(pos) || traps.containsKey(pos));
             Crystal c = new Crystal(pos);
             crystals.put(pos, c);
 
