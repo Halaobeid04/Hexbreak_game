@@ -28,7 +28,6 @@ class AppTest {
         assertNotNull(url, "Expected /ca/sfu/cmpt276/g15/resources/empty.png on classpath");
     }
 
-    @Test
-    @DisplayName("Stage opens upon start button click")
-    
+
+
 }
