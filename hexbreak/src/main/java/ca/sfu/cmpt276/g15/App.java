@@ -28,6 +28,7 @@ public class App extends Application {
 
     private static App instance;
     private static Stage mainStage;
+    private Renderer renderer;
 
     /**
      * Starts the JavaFX application and shows the menu screen.
@@ -76,7 +77,10 @@ public class App extends Application {
      */
     private void startGame(Stage stage) {
         Game game = new Game();
-        Renderer renderer = new Renderer(game);
+        if (renderer != null) {
+            renderer.stop();
+        }
+        renderer = new Renderer(game);
 
         mainStage = stage;
 
