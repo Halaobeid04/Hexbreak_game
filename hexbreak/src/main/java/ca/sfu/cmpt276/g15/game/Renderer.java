@@ -382,4 +382,9 @@ private boolean winTextUp = true;
             }
         }
     }
+    public void stop() {
+        if (timer != null) {
+            timer.stop();
+        }
+    }
 }

@@ -3,6 +3,7 @@ package ca.sfu.cmpt276.g15;
 
 import java.net.URL;
 
+import ca.sfu.cmpt276.g15.App;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.DisplayName;
@@ -26,4 +27,7 @@ class AppTest {
         URL url = App.class.getResource("/ca/sfu/cmpt276/g15/resources/empty.png");
         assertNotNull(url, "Expected /ca/sfu/cmpt276/g15/resources/empty.png on classpath");
     }
+
+
+
 }
