@@ -95,19 +95,7 @@ class AppTest {
         assertEquals(pos, crystal.getPos(), "Crystal position should match the initialized pos");
     }
 
-    // bonus sigil tests
-    @Test
-    public void testBonusSigil() {
-        Game g = new Game();
-        g.start();
-        Point2 pos = g.getWitch().getPos();
-        BonusSigil sigil = new BonusSigil(pos, 3);
-        g.getBonusSigils().put(pos, sigil);
-        int scoreBefore = g.getScore().getTotal();    
-        g.step();
-        assertEquals(scoreBefore + 200, g.getScore().getTotal(), "Score should increase by 200 after collecting BonusSigil");
-        assertFalse(g.getBonusSigils().containsKey(pos), "BonusSigil should be removed from the game after collection");
-    }
+    // bonus sigil tests unit tests
     @Test
     @DisplayName("BonusSigil expires after duration")
     void bonusSigilExpires() {
@@ -133,6 +121,54 @@ class AppTest {
         assertEquals(pos, sigil.getPos(), "BonusSigil position should match the initialized pos");
     }
 
+    // bonus sigil integration testing
+    
+    // Tests interaction where witch collects sigil and score updates
+    @Test
+    @DisplayName("Test bonus collection w/score")
+    public void testBonusSigil() {
+        Game g = new Game();
+        g.start();
+        Point2 pos = g.getWitch().getPos();
+        BonusSigil sigil = new BonusSigil(pos, 3);
+        g.getBonusSigils().put(pos, sigil);
+        int scoreBefore = g.getScore().getTotal();    
+        g.step();
+        assertEquals(scoreBefore + 200, g.getScore().getTotal(), "Score should increase by 200 after collecting BonusSigil");
+        assertFalse(g.getBonusSigils().containsKey(pos), "BonusSigil should be removed from the game after collection");
+    }    
+
+    // tests that bonus sigil spawns as part of the game
+    @Test
+    @DisplayName("Bonus sigil spawns every x amount of ticks")
+    public void testBonusSigilSpawn() {
+        Game g = new Game();
+        g.start();
+        assertEquals(0, g.getBonusSigils().size());
+
+        for (int i = 0; i < 100; i++) {
+            g.step();
+        }
+
+        assertTrue(g.getBonusSigils().size() > 0, "BonusSigil should have spawned after 100 ticks");
+    }
+
+    // test that bonus sigil will not spawn on game elements
+    @Test
+    @DisplayName("Bonus Sigil check if spawned on blocked tiles or enemies")
+    public void bonusSigilBlockTest() {
+        Game g = new Game();
+        g.start();
+        for (int i = 0; i < 100; i++) {
+            g.step();
+        }
+
+        for (Point2 p : g.getBonusSigils().keySet()) {
+            assertFalse(g.getBoard().isBlocked(p), "Bonus sigil spawned on blocked tile");
+            assertFalse(g.getCrystals().containsKey(p), "Bonus sigil spawned on crystal");
+            assertFalse(g.getTraps().containsKey(p), "Bonus sigil spawned on trap");
+        }
+    }
     // Crystal Spawn Test
     @Test
     @DisplayName("Test crystal spawns")

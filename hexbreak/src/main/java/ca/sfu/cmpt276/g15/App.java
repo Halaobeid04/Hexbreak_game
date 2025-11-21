@@ -63,7 +63,7 @@ public class App extends Application {
     }
 
     /**
-     * Load custom font
+     * Load custom fonts
      */
     public void loadFonts() {
         var fontStream = App.class.getResourceAsStream(
@@ -217,10 +217,18 @@ public class App extends Application {
         stage.setScene(winScene);
     }
 
+    /**
+     * Gets the singleton instance of the App.
+     * @return the App instance
+     */
     public static App getInstance() {
         return instance;
     }
 
+    /**
+     * Gets the main application stage.
+     * @return the main Stage
+     */
     public static Stage getMainStage() {
         return mainStage;
     }
