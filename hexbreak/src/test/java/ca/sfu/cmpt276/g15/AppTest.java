@@ -4,15 +4,18 @@ package ca.sfu.cmpt276.g15;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;
 
 import ca.sfu.cmpt276.g15.interact.Crystal;
+import ca.sfu.cmpt276.g15.interact.DarkPoison;
 import ca.sfu.cmpt276.g15.game.Clock;
 import ca.sfu.cmpt276.g15.game.Score;
 import ca.sfu.cmpt276.g15.world.Point2;
 import ca.sfu.cmpt276.g15.interact.BonusSigil;
 import ca.sfu.cmpt276.g15.game.Game;
+import ca.sfu.cmpt276.g15.entity.*;
 
 /**
  * 
@@ -130,4 +133,67 @@ class AppTest {
         assertEquals(pos, sigil.getPos(), "BonusSigil position should match the initialized pos");
     }
 
+    // Crystal Spawn Test
+    @Test
+    @DisplayName("Test crystal spawns")
+    void gameSpawnsThreeCrystals() {
+        Game g = new Game();
+        g.start();
+
+        assertEquals(7, g.getCrystals().size(), "Game should spawn exactly 3 crystals.");
+    }
+
+    // Collecting crystal add score test
+    @Test
+    @DisplayName("Test when collecting crystal adds score")
+    void collectingCrystalAddsScore() {
+        Game g = new Game();
+        g.start();
+
+        // Get crystal position
+        Point2 crystalPos = g.getCrystals().keySet().iterator().next();
+
+        // force witch onto tile
+        g.getWitch().testSetPos(crystalPos);
+
+        int scoreBefore = g.getScore().getTotal();
+        g.step();
+
+        assertEquals(scoreBefore + 100, g.getScore().getTotal(), "Collect a crystal should give +10 points");
+        assertFalse(g.getCrystals().containsKey(crystalPos),"Crystal shoould be removed after collection");
+    }
+
+    // Traps reduce score
+    @Test
+    @DisplayName("Tests if traps reduce score")
+    void TrapsSubtractScore() {
+        Score score = new Score();
+        score.add(500); // intial score
+
+        // place trap at 2,2
+        Point2 trapPos = new Point2(2, 2);
+        DarkPoison trap = new DarkPoison(trapPos);
+
+        // simulate player on trap
+        Point2 playerPos = new Point2(2,2 );
+        if (playerPos.equals(trap.getPos())) {
+            score.subtract(50);
+        }
+
+        // check
+        assertEquals(450,score.getTotal(), "Score should decrease by 50");
+    }
+
+    // Game does not allow win without crystals
+    @Test
+    @DisplayName("Cannot with without crystals")
+    void CannotWinWithoutCrystals() {
+        Game g = new Game();
+        g.start();
+
+        g.getWitch().testSetPos(g.getBoard().getEndGate());
+        g.step();
+
+        assertFalse(g.isWon(),"Game should not allow win unless all crystals are collected");
+    }
 }

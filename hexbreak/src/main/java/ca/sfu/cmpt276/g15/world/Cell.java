@@ -13,4 +13,5 @@ public record Cell(CellType type) {
     public boolean blocksMovement() {
         return type == CellType.WALL || type == CellType.BARRIER_H || type == CellType.BARRIER_V;
     }
+
 }
