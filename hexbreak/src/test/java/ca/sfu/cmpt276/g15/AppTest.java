@@ -85,6 +85,7 @@ class AppTest {
     }
 
     // bonus sigil tests
+    @Test
     public void testBonusSigil() {
         Game g = new Game();
         g.start();

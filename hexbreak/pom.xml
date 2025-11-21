@@ -57,6 +57,7 @@
                     <include>**/*.png</include>
                     <include>**/*.jpg</include>
                     <include>**/*.gif</include>
+                    <include>**/*.ttf</include>
                 </includes>
             </resource>
         </resources>
