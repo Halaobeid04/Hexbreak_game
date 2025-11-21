@@ -5,6 +5,7 @@ import java.util.EnumMap;
 import java.util.Map;
 
 import ca.sfu.cmpt276.g15.App;
+import ca.sfu.cmpt276.g15.GameSound.SoundManager;
 import ca.sfu.cmpt276.g15.entity.Wizard;
 import ca.sfu.cmpt276.g15.world.Board;
 import ca.sfu.cmpt276.g15.world.Cell;
@@ -21,6 +22,7 @@ import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.TextAlignment;
+
 
 /**
  * Handles all the drawing and rendering for the game.
@@ -128,7 +130,7 @@ private boolean winTextUp = true;
      */
     public void start(Game game) {
         if (!game.isRunning()) game.start();
-
+        SoundManager.playBackgroundMusic();
         timer = new AnimationTimer() {
             private long last = 0;
 

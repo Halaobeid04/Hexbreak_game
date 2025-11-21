@@ -2,20 +2,18 @@
 package ca.sfu.cmpt276.g15;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.*;
-import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 
+import ca.sfu.cmpt276.g15.game.Clock;
+import ca.sfu.cmpt276.g15.game.Game;
+import ca.sfu.cmpt276.g15.game.Score;
+import ca.sfu.cmpt276.g15.interact.BonusSigil;
 import ca.sfu.cmpt276.g15.interact.Crystal;
 import ca.sfu.cmpt276.g15.interact.DarkPoison;
-import ca.sfu.cmpt276.g15.game.Clock;
-import ca.sfu.cmpt276.g15.game.Score;
 import ca.sfu.cmpt276.g15.world.Point2;
-import ca.sfu.cmpt276.g15.interact.BonusSigil;
-import ca.sfu.cmpt276.g15.game.Game;
-import ca.sfu.cmpt276.g15.entity.*;
 
 /**
  * 
@@ -25,18 +23,21 @@ class AppTest {
 
     //Clock tests
     @Test
+    @DisplayName("Test clock starts at 0:00")
     void testClockStartAtZero() {
         Clock c = new Clock();
         assertEquals("0:00", c.getElapsedTime(), "Clock should start at 0:00");
  
     }
     @Test
+    @DisplayName("Test clock after start")
     void testClockAfterStart() {
         Clock c = new Clock();
         c.start();
         assertEquals("0:00", c.getElapsedTime(), "Clock should show 0:00 immediately after start");
     }
     @Test
+    @DisplayName("Test clock after start and update")
     void testClockCountSeconds() {
         Clock c = new Clock();
         c.start();
@@ -47,17 +48,20 @@ class AppTest {
     //Score tests
 
     @Test 
+    @DisplayName("Test score starts at zero")
     void testScoreStartsAtZero() {
         Score s = new Score();
         assertEquals(0, s.getTotal(), "Score should start at 0");
     }
     @Test
+    @DisplayName("Test score add")
     void testScoreAdd() {
         Score s = new Score();
         s.add(100);
         assertEquals(100, s.getTotal(), "Score should be 100 after adding 100 points");
     }
     @Test
+    @DisplayName("Test score multiple adds")
     void testScoreMultipleAdds() {
         Score s = new Score();
         s.add(100);
@@ -66,6 +70,7 @@ class AppTest {
     }
     
     @Test
+    @DisplayName("Test score subtract")
     void testScoreSubtract() {
         Score s = new Score();
         s.add(100);
@@ -74,6 +79,7 @@ class AppTest {
 
     }
     @Test
+    @DisplayName("Test score is negative")
     void testScoreIsNegative() {
         Score s = new Score();
         s.subtract(50);
@@ -82,6 +88,7 @@ class AppTest {
 
     //crystals
     @Test
+    @DisplayName("Test crystal collection increases score")
     void testCrystalCollectionIncreasesScore() {
         Score s = new Score();
         s.add(25); // Simulate collecting a crystal
@@ -89,6 +96,7 @@ class AppTest {
     }
 
     @Test
+    @DisplayName("Test crystal position")
     void testCrystalPosition() {
         Point2 pos = new Point2(5,5);
         Crystal crystal = new Crystal(pos);

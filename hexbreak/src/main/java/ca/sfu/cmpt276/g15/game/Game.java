@@ -6,11 +6,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
+import ca.sfu.cmpt276.g15.GameSound.SoundManager;
 import ca.sfu.cmpt276.g15.entity.ChaserWizard;
 import ca.sfu.cmpt276.g15.entity.Witch;
 import ca.sfu.cmpt276.g15.entity.Wizard;
-import ca.sfu.cmpt276.g15.interact.Crystal;
 import ca.sfu.cmpt276.g15.interact.BonusSigil;
+import ca.sfu.cmpt276.g15.interact.Crystal;
 import ca.sfu.cmpt276.g15.interact.DarkPoison;
 import ca.sfu.cmpt276.g15.interact.ExitPortal;
 import ca.sfu.cmpt276.g15.interact.Interactable;
@@ -367,6 +368,7 @@ public class Game {
      * Handles the win condition when player completes the game.
      */
     private void gameWon() {
+        SoundManager.playWinSound();
         clock.update();
         running = false;
         won = true;
@@ -377,6 +379,7 @@ public class Game {
      * Handles the lose condition when player dies.
      */
     private void gameLost() {
+        SoundManager.playLoseSound();
         clock.update();
         running = false;
         won = false;

@@ -1,24 +1,21 @@
 package ca.sfu.cmpt276.g15;
 
-import javafx.scene.text.Font;
 import ca.sfu.cmpt276.g15.game.Game;
 import ca.sfu.cmpt276.g15.game.Renderer;
 import javafx.application.Application;
-import javafx.scene.Scene;
-import javafx.stage.Stage;
-import javafx.scene.image.Image;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.effect.DropShadow;
+import javafx.scene.image.Image;
 import javafx.scene.layout.Background;
-import javafx.scene.layout.BackgroundFill;
-import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
+import javafx.stage.Stage;
 import javafx.stage.StageStyle;
-import javafx.scene.control.Label;
 
 /**
  * Main application class for Hexbreak game.
@@ -179,6 +176,7 @@ public class App extends Application {
         menuScene.setFill(Color.BLACK);
         mainMenu.setOpacity(1.0);
         stage.setScene(menuScene);
+        ca.sfu.cmpt276.g15.GameSound.SoundManager.playMenuMusic();
         stage.show();
 
 
