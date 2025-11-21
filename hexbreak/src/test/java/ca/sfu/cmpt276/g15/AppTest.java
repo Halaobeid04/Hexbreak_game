@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;
 
+import ca.sfu.cmpt276.g15.interact.Crystal;
 import ca.sfu.cmpt276.g15.game.Clock;
 import ca.sfu.cmpt276.g15.game.Score;
 import ca.sfu.cmpt276.g15.world.Point2;
@@ -84,6 +85,13 @@ class AppTest {
         assertEquals(25, s.getTotal(), "Score should increase by 25 after collecting a crystal");
     }
 
+    @Test
+    void testCrystalPosition() {
+        Point2 pos = new Point2(5,5);
+        Crystal crystal = new Crystal(pos);
+        assertEquals(pos, crystal.getPos(), "Crystal position should match the initialized pos");
+    }
+
     // bonus sigil tests
     @Test
     public void testBonusSigil() {
@@ -113,4 +121,13 @@ class AppTest {
         BonusSigil sigil = new BonusSigil(pos, -1);
         assertTrue(sigil.tick(), "Sigil with negative duration should expire immediately");
     }
+
+    @Test
+    @DisplayName("Test bonus sigil position")
+    void bonusSigilPos() {
+        Point2 pos = new Point2 (5,5);
+        BonusSigil sigil = new BonusSigil(pos, 3);
+        assertEquals(pos, sigil.getPos(), "BonusSigil position should match the initialized pos");
+    }
+
 }
