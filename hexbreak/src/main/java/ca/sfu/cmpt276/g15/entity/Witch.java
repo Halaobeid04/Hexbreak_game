@@ -38,6 +38,7 @@ public class Witch extends Entity {
         }
     }
 
+    // for testing position
     public void testSetPos(Point2 p) {
         this.pos = p;
     }

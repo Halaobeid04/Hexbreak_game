@@ -176,6 +176,7 @@ class AppTest {
         Game g = new Game();
         g.start();
 
+        // check if amount of crystals spawned = 7
         assertEquals(7, g.getCrystals().size(), "Game should spawn exactly 3 crystals.");
     }
 
@@ -192,9 +193,11 @@ class AppTest {
         // force witch onto tile
         g.getWitch().testSetPos(crystalPos);
 
+        // check before and after score
         int scoreBefore = g.getScore().getTotal();
         g.step();
 
+        // check
         assertEquals(scoreBefore + 100, g.getScore().getTotal(), "Collect a crystal should give +10 points");
         assertFalse(g.getCrystals().containsKey(crystalPos),"Crystal shoould be removed after collection");
     }
@@ -227,9 +230,11 @@ class AppTest {
         Game g = new Game();
         g.start();
 
+        // put witch in position to simulate being on end gate
         g.getWitch().testSetPos(g.getBoard().getEndGate());
         g.step();
 
+        // check
         assertFalse(g.isWon(),"Game should not allow win unless all crystals are collected");
     }
 }
