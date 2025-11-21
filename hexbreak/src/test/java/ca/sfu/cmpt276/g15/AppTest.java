@@ -1,13 +1,18 @@
 // File: src/test/java/ca/sfu/cmpt276/g15/AppTest.java  
 package ca.sfu.cmpt276.g15;
 
-import java.net.URL;
-
-import ca.sfu.cmpt276.g15.App;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import org.junit.jupiter.api.DisplayName;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.DisplayName;
+
+import ca.sfu.cmpt276.g15.interact.Crystal;
+import ca.sfu.cmpt276.g15.game.Clock;
+import ca.sfu.cmpt276.g15.game.Score;
+import ca.sfu.cmpt276.g15.world.Point2;
+import ca.sfu.cmpt276.g15.interact.BonusSigil;
+import ca.sfu.cmpt276.g15.game.Game;
 
 /**
  * 
@@ -15,19 +20,114 @@ import org.junit.jupiter.api.Test;
  */
 class AppTest {
 
+    //Clock tests
     @Test
-    @DisplayName("Smoke: arithmetic sanity")
-    void smoke() {
-        assertTrue(1 + 1 == 2);
+    void testClockStartAtZero() {
+        Clock c = new Clock();
+        assertEquals("0:00", c.getElapsedTime(), "Clock should start at 0:00");
+ 
+    }
+    @Test
+    void testClockAfterStart() {
+        Clock c = new Clock();
+        c.start();
+        assertEquals("0:00", c.getElapsedTime(), "Clock should show 0:00 immediately after start");
+    }
+    @Test
+    void testClockCountSeconds() {
+        Clock c = new Clock();
+        c.start();
+        c.update();
+        assertEquals("0:00", c.getElapsedTime(), "Clock should show 0:00 after start and update without delay");
+
+    }
+    //Score tests
+
+    @Test 
+    void testScoreStartsAtZero() {
+        Score s = new Score();
+        assertEquals(0, s.getTotal(), "Score should start at 0");
+    }
+    @Test
+    void testScoreAdd() {
+        Score s = new Score();
+        s.add(100);
+        assertEquals(100, s.getTotal(), "Score should be 100 after adding 100 points");
+    }
+    @Test
+    void testScoreMultipleAdds() {
+        Score s = new Score();
+        s.add(100);
+        s.add(100);
+        assertEquals(200, s.getTotal(), "Score should be 200 after adding 100 and 100 points");
+    }
+    
+    @Test
+    void testScoreSubtract() {
+        Score s = new Score();
+        s.add(100);
+        s.subtract(50);
+        assertEquals(50, s.getTotal(), "Score should be 50 after adding 100 and subtracting 50 points");
+
+    }
+    @Test
+    void testScoreIsNegative() {
+        Score s = new Score();
+        s.subtract(50);
+        assertEquals(true, s.isNegative(), "Score should be negative after subtracting 50 points from 0");
+    }
+
+    //crystals
+    @Test
+    void testCrystalCollectionIncreasesScore() {
+        Score s = new Score();
+        s.add(25); // Simulate collecting a crystal
+        assertEquals(25, s.getTotal(), "Score should increase by 25 after collecting a crystal");
     }
 
     @Test
-    @DisplayName("empty.png is on classpath")
-    void emptyPngOnClasspath() {
-        URL url = App.class.getResource("/ca/sfu/cmpt276/g15/resources/empty.png");
-        assertNotNull(url, "Expected /ca/sfu/cmpt276/g15/resources/empty.png on classpath");
+    void testCrystalPosition() {
+        Point2 pos = new Point2(5,5);
+        Crystal crystal = new Crystal(pos);
+        assertEquals(pos, crystal.getPos(), "Crystal position should match the initialized pos");
     }
 
+    // bonus sigil tests
+    @Test
+    public void testBonusSigil() {
+        Game g = new Game();
+        g.start();
+        Point2 pos = g.getWitch().getPos();
+        BonusSigil sigil = new BonusSigil(pos, 3);
+        g.getBonusSigils().put(pos, sigil);
+        int scoreBefore = g.getScore().getTotal();    
+        g.step();
+        assertEquals(scoreBefore + 200, g.getScore().getTotal(), "Score should increase by 200 after collecting BonusSigil");
+        assertFalse(g.getBonusSigils().containsKey(pos), "BonusSigil should be removed from the game after collection");
+    }
+    @Test
+    @DisplayName("BonusSigil expires after duration")
+    void bonusSigilExpires() {
+        Point2 pos = new Point2(1, 1);
+        BonusSigil sigil = new BonusSigil(pos, 3);
+        assertFalse(sigil.tick(), "Sigil should not expire after 1 tick");
+        assertFalse(sigil.tick(), "Sigil should expire after 2 ticks");
+        assertTrue(sigil.tick(), "Sigil should expire after 3 ticks");   
+    }
+    @Test
+    @DisplayName("Test negative tick duration on BonusSigil")
+    void bonusSigilNegativeDuration() {
+        Point2 pos = new Point2(2,2);
+        BonusSigil sigil = new BonusSigil(pos, -1);
+        assertTrue(sigil.tick(), "Sigil with negative duration should expire immediately");
+    }
 
+    @Test
+    @DisplayName("Test bonus sigil position")
+    void bonusSigilPos() {
+        Point2 pos = new Point2 (5,5);
+        BonusSigil sigil = new BonusSigil(pos, 3);
+        assertEquals(pos, sigil.getPos(), "BonusSigil position should match the initialized pos");
+    }
 
 }

@@ -66,9 +66,12 @@ public class App extends Application {
      * Load custom font
      */
     public void loadFonts() {
-        var fontStream = App.class.getResourceAsStream("/ca/sfu/cmpt276/g15/resources/ByteBounce.ttf");
+        var fontStream = App.class.getResourceAsStream(
+            "/ca/sfu/cmpt276/g15/resources/ByteBounce.ttf");
         Font.loadFont(fontStream, 10);
-        
+        if (fontStream == null) {
+            System.err.println("Failed to load font ByteBounce.ttf");
+        }
     }
 
     /**

@@ -38,4 +38,6 @@ public class Score {
     public boolean isNegative() {
         return total < 0;
     }
+
+    
 }
