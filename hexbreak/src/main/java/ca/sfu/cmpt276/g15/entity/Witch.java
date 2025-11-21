@@ -38,7 +38,10 @@ public class Witch extends Entity {
         }
     }
 
-    // for testing position
+    /**
+     * Tests the position set
+     * @param p the position
+     */
     public void testSetPos(Point2 p) {
         this.pos = p;
     }

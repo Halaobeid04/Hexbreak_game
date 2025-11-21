@@ -7,7 +7,13 @@ import java.util.Objects;
  * Used for positions on the game board.
  */
 public class Point2 {
+    /**
+     * Represents the x coordinate of a point
+     */
     public final int x;
+    /**
+     * Represents the y coordinate of a point
+     */
     public final int y;
 
     /**

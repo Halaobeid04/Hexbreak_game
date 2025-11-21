@@ -8,6 +8,9 @@ import ca.sfu.cmpt276.g15.world.Board;
  * Handles position and basic movement checks.
  */
 public abstract class Entity {
+    /**
+     * Variable representing position
+     */
     protected Point2 pos;
 
     /**

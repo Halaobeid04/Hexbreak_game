@@ -3,6 +3,7 @@ package ca.sfu.cmpt276.g15.world;
 /**
  * Represents a single cell on the game board.
  * Each cell has a type that determines its properties.
+ * @param type the type of cell
  */
 public record Cell(CellType type) {
 
