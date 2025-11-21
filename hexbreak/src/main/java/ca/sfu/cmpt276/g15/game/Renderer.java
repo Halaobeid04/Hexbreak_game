@@ -382,6 +382,10 @@ private boolean winTextUp = true;
             }
         }
     }
+
+    /**
+     * Stops the game
+     */
     public void stop() {
         if (timer != null) {
             timer.stop();
