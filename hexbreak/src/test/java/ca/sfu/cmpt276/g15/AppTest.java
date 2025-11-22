@@ -7,12 +7,16 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import ca.sfu.cmpt276.g15.entity.Witch;
+import ca.sfu.cmpt276.g15.entity.Wizard;
 import ca.sfu.cmpt276.g15.game.Clock;
 import ca.sfu.cmpt276.g15.game.Game;
 import ca.sfu.cmpt276.g15.game.Score;
 import ca.sfu.cmpt276.g15.interact.BonusSigil;
 import ca.sfu.cmpt276.g15.interact.Crystal;
 import ca.sfu.cmpt276.g15.interact.DarkPoison;
+import ca.sfu.cmpt276.g15.world.Board;
+import ca.sfu.cmpt276.g15.world.Direction;
 import ca.sfu.cmpt276.g15.world.Point2;
 
 /**
@@ -243,5 +247,90 @@ class AppTest {
 
         // check
         assertFalse(g.isWon(),"Game should not allow win unless all crystals are collected");
+    }
+
+    //witch test
+    @Test
+    @DisplayName("Test if the witch is at its correct starting position")
+    void testWitchStartsAtGivenPosition() {
+        //creating a starting position for the witch
+        Point2 start = new Point2(3, 4);
+
+        // create a witch at that starting point
+        Witch witch = new Witch(start);
+
+        //now we check the x and y coordinates
+        assertEquals(3, witch.getPos().x, "Witch X position should match the actual starting position");
+        assertEquals(4, witch.getPos().y, "Witch Y position should match the actual starting position");
+    }
+
+    //wizard spawn test
+    @Test
+    void testGameHasWizardsAfterStart() {
+        Game g = new Game();
+        g.start();
+
+        //checks if wizards were spawned
+        assertTrue(!g.getWizards().isEmpty(), "Game should have at least one wizard after start");
+    }
+
+    @Test
+    @DisplayName("Tests to see if the wizards spawns on the board and not on walls")
+    void testWizardSpawnsInsideBoardAndNotOnWall() {
+        Game g = new Game();
+        g.start();
+        Board b = g.getBoard();
+
+        //here we check each wizards spawn location
+        for (Wizard w : g.getWizards()) {
+            Point2 p = w.getPos();
+            assertTrue(b.inBounds(p), "Wizard should spawn inside the board");
+            assertFalse(b.isBlocked(p), "Wizard should not spawn on a wall");
+        }
+    }
+
+    //fireball collision test
+    @Test
+    void testFireballHitReducesScore() {
+        Game g = new Game();
+        g.start();
+
+        //for a test we manually place a witch on a tile
+        Witch witch = g.getWitch();
+        Point2 witchPos = new Point2(5, 5);
+        witch.testSetPos(witchPos);
+
+        //the fireball is placed to the west of the witch 
+        // the fireball will move towards the witch on each tick
+        Point2 fireballStart = new Point2(4, 5);
+        Wizard.Fireball fireball = new Wizard.Fireball(fireballStart, Direction.EAST);
+        g.getFireballs().add(fireball);
+        int scoreBefore = g.getScore().getTotal();
+        g.step();
+
+        //the score should go down after a hit
+        assertTrue(scoreBefore > g.getScore().getTotal(),"The score should decrease when the witch is hit by a fireball");
+    }
+
+    @Test
+    void testFireballRemovedAfterHit() {
+        Game g = new Game();
+        g.start();
+
+        //we place a fireball where the fireball will hit
+        Witch witch = g.getWitch();
+        Point2 witchPos = new Point2(5, 5);
+        witch.testSetPos(witchPos);
+
+        // fireball moves into witch
+        Point2 fireballStart = new Point2(4, 5);
+        Wizard.Fireball fireball = new Wizard.Fireball(fireballStart, Direction.EAST);
+        g.getFireballs().add(fireball);
+        
+        //we trigger a collision
+        g.step();
+
+        //fireball should be removed after hitting
+        assertFalse(g.getFireballs().contains(fireball),"The fireball should be removed once its hit the witch");
     }
 }
