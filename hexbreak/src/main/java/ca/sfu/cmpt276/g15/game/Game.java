@@ -102,7 +102,7 @@ public class Game {
     }
 
     final int totalCrystals = 7;
-    final int totalTraps = 5;
+    final int totalTraps = 35;
     final int totalWizards = 8;
     final int totalChasers = 3;
 
@@ -151,17 +151,17 @@ public class Game {
         } while (!board.cell(pos).type().equals(CellType.EMPTY) || crystals.containsKey(pos) || traps.containsKey(pos));
             Crystal c = new Crystal(pos);
             crystals.put(pos, c);
-
+        }
         // spawn x dark poison traps
         for (int j = 0; j < totalTraps; j++) {
-            //Point2 posT;
-            do {
-                pos = new Point2(rand.nextInt(Constants.GRID_TILES), rand.nextInt(Constants.GRID_TILES));
-            } while (!board.cell(pos).type().equals(CellType.EMPTY) || crystals.containsKey(pos));
-                DarkPoison t = new DarkPoison(pos);
-                traps.put(pos, t);
-            }
-        }       
+            Point2 posT;
+        do {
+            posT = new Point2(rand.nextInt(Constants.GRID_TILES), rand.nextInt(Constants.GRID_TILES));
+        } while (!board.cell(posT).type().equals(CellType.EMPTY) || crystals.containsKey(posT));
+            DarkPoison t = new DarkPoison(posT);
+            traps.put(posT, t);
+        }
+               
         clock.start();
     }
 
@@ -391,6 +391,7 @@ public class Game {
     /**
      * Win handler checker
      * @return the winHandler flag
+
      */
     public boolean isWinHandler() {
         return winHandler;
