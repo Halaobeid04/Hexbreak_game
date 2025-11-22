@@ -17,6 +17,8 @@ import ca.sfu.cmpt276.g15.world.Point2;
  */
 public class ChaserWizard extends Wizard {
     private static final int MOVE_TICKS = 3; // the higher the number, the slower they are
+    private static final Direction[] CARDINAL_DIRECTIONS = {Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST};
+
     private int tickCounter = 0;
 
     /**
@@ -66,12 +68,12 @@ public class ChaserWizard extends Wizard {
             Point2 cur = q.poll();
             if (cur.equals(target)) break;
 
-            for (Direction d : new Direction[]{Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST}) {
-                Point2 nb = stepFrom(cur, d);
-                if (!board.inBounds(nb) || board.isBlocked(nb)) continue;
-                if (visited.add(nb)) {
-                    parent.put(nb, cur);
-                    q.add(nb);
+            for (Direction d : CARDINAL_DIRECTIONS) {
+                Point2 neighbor = stepFrom(cur, d);
+                if (!board.inBounds(neighbor) || board.isBlocked(neighbor)) continue;
+                if (visited.add(neighbor)) {
+                    parent.put(neighbor, cur);
+                    q.add(neighbor);
                 }
             }
         }
@@ -79,12 +81,12 @@ public class ChaserWizard extends Wizard {
         if (!parent.containsKey(target)) return null; // unreachable
 
         // trace back one step toward the witch
-        Point2 cur = target;
-        Point2 prev = parent.get(cur);
-        while (prev != null && !prev.equals(getPos())) {
-            cur = prev;
-            prev = parent.get(cur);
+        Point2 current = target;
+        Point2 previous = parent.get(current);
+        while (previous != null && !previous.equals(getPos())) {
+            current = previous;
+            previous = parent.get(current);
         }
-        return cur;
+        return current;
     }
 }
