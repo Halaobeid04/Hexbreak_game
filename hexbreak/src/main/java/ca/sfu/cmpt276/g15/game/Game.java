@@ -46,6 +46,10 @@ public class Game {
     private int crystalsCollected = 0;
     private int hearts = 3; // health
     
+    /**
+     * A function that returns the list of fireballs
+     * @return the list of fireballs
+     */
     public List<Wizard.Fireball> getFireballs() { return fireballs; }
     List<Wizard.Fireball> spawned = new ArrayList<>();
     
@@ -383,6 +387,8 @@ public class Game {
 
     /**
      * Win handler checker
+     * @return the winHandler flag
+
      */
     public boolean isWinHandler() {
         return winHandler;
