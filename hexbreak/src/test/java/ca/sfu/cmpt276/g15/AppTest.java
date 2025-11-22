@@ -88,12 +88,11 @@ class AppTest {
 
     //crystals
     @Test
-    @DisplayName("Test crystal collection increases score")
-    void testCrystalCollectionIncreasesScore() {
-        Score s = new Score();
-        s.add(25); // Simulate collecting a crystal
-        assertEquals(25, s.getTotal(), "Score should increase by 25 after collecting a crystal");
-    }
+    @DisplayName("Remaining crystals returns correct number")
+    void testRemainingCrystals() {
+    Game g = new Game();
+    assertEquals(7, g.getRemainingCrystals(), "At start, all 7 crystals should remain");
+   }
 
     @Test
     @DisplayName("Test crystal position")
