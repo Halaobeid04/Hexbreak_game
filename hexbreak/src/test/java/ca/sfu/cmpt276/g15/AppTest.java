@@ -117,6 +117,16 @@ class AppTest {
         assertFalse(sigil.tick(), "Sigil should expire after 2 ticks");
         assertTrue(sigil.tick(), "Sigil should expire after 3 ticks");   
     }
+
+    @Test
+    @DisplayName("Bonus sigil does not expire early")
+    void bonusSigilNotExpired() {
+        Point2 pos = new Point2(1, 1);
+        BonusSigil sigil = new BonusSigil(pos, 3);
+        assertFalse(sigil.tick(), "Sigil should not expire after 1 tick");
+        assertFalse(sigil.tick(), "Sigil should expire after 2 ticks");
+    }
+
     @Test
     @DisplayName("Test negative tick duration on BonusSigil")
     void bonusSigilNegativeDuration() {
